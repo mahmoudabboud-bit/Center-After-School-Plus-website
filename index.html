@@ -111,22 +111,6 @@
   .prog .tags span{font-size:.78rem;font-weight:700;padding:.3rem .65rem;border-radius:999px;background:rgba(27,47,94,.08)}
   .prog::after{content:"+";position:absolute;right:-10px;bottom:-60px;font-family:var(--display);font-weight:800;font-size:12rem;line-height:1;color:rgba(27,47,94,.06);pointer-events:none}
 
-  /* DAY TIMELINE */
-  .day{background:var(--ink);color:var(--cream);overflow:hidden}
-  .day .sec-head p{color:rgba(255,247,234,.7)}
-  .day .eyebrow{color:var(--sun)}
-  .timeline{position:relative;display:grid;gap:1.2rem;padding-left:64px}
-  .timeline .rail{position:absolute;left:22px;top:8px;bottom:8px;width:4px;border-radius:4px;background:rgba(255,255,255,.12)}
-  .timeline .rail i{position:absolute;inset:0 0 auto;height:0;border-radius:4px;background:linear-gradient(var(--sun),var(--coral),var(--grape))}
-  .step{position:relative;display:grid;grid-template-columns:150px 1fr;gap:1.5rem;align-items:center;padding:1.5rem 1.7rem;border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:background .4s, transform .4s;opacity:.45}
-  .step.on{opacity:1;background:rgba(255,255,255,.09)}
-  .step::before{content:"";position:absolute;left:-50px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid rgba(255,255,255,.25);transition:.4s}
-  .step.on::before{border-color:var(--sun);background:var(--sun);box-shadow:0 0 0 8px rgba(255,201,60,.18)}
-  .step time{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--sun)}
-  .step h3{font-size:1.4rem;margin-bottom:.25rem}
-  .step p{color:rgba(255,247,234,.72)}
-  .day-note{margin-top:2rem;color:rgba(255,247,234,.55);font-size:.9rem}
-
   @keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
 
   /* WHY */
@@ -227,7 +211,6 @@
   .fact.lv{display:block;background:var(--sun);color:var(--ink)}
   .fact .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
   .fact .tags span{background:var(--paper);font-weight:700;font-size:.85rem;padding:.35rem .75rem;border-radius:999px}
-  .step .when{font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--sun)}
   .founder{background:var(--paper)}
   .founder-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
   .founder h2{font-size:clamp(2.5rem,5vw,4rem);margin:.8rem 0 .4rem}
@@ -260,10 +243,6 @@
     .why-grid{grid-template-columns:1fr}
     .tile.rob{grid-row:auto;grid-column:span 2}
     .row{grid-template-columns:1fr}
-    .step{grid-template-columns:1fr;gap:.4rem}
-    .timeline{padding-left:48px}
-    .timeline .rail{left:14px}
-    .step::before{left:-42px}
     .tile.wide{grid-column:span 2}
     .gallery{grid-auto-rows:160px}
   }
@@ -390,23 +369,6 @@
       <article class="prog rv tilt" style="--c:#dff6f3"><div class="emoji">🎨</div><h3>Extracurricular activities</h3><p>Learning goes beyond books and classrooms. Children explore their interests, discover new talents and develop life skills.</p>
         <ul class="svc"><li>Arts and crafts</li><li>Music and piano</li><li>Robotics and STEM</li></ul>
         <a class="svc-cta" href="#activities">Discover our activities →</a></article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== HOW IT WORKS ===== -->
-<section class="sec day" id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow rv">How it works</span>
-      <h2 class="rv">From your first message to your child’s progress.</h2>
-    </div>
-    <div class="timeline" id="timeline">
-      <div class="rail"><i id="railFill"></i></div>
-      <div class="step"><strong class="when">Contact us</strong><div><h3>Tell us about your child</h3><p>Call, send a WhatsApp message or fill in the inquiry form.</p></div></div>
-      <div class="step"><strong class="when">Choose</strong><div><h3>Find the right service</h3><p>Our team helps you identify what suits your child best.</p></div></div>
-      <div class="step"><strong class="when">Meet</strong><div><h3>Trial session or consultation</h3><p>Book a trial session for academic support, or a consultation with a specialist.</p></div></div>
-      <div class="step"><strong class="when">Grow</strong><div><h3>Support made for them</h3><p>Tailored to your child’s needs, with open communication between our team and your family.</p></div></div>
     </div>
   </div>
 </section>
@@ -623,16 +585,6 @@ if(!reduce && matchMedia("(pointer:fine)").matches){
     c.addEventListener("mouseleave",()=>c.style.transform="");
   });
 }
-
-/* timeline progress */
-const tl=document.getElementById("timeline"), fill=document.getElementById("railFill"), steps=[...tl.querySelectorAll(".step")];
-function tlUpdate(){
-  const r=tl.getBoundingClientRect(), mid=innerHeight*.6;
-  const p=Math.min(1,Math.max(0,(mid-r.top)/r.height));
-  fill.style.height=(p*100)+"%";
-  steps.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle("on",b.top+b.height/2<mid)});
-}
-addEventListener("scroll",tlUpdate,{passive:true}); tlUpdate();
 
 /* enrollment form -> WhatsApp message */
 document.getElementById("form").addEventListener("submit",e=>{
