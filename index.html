@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Center · After School Plus</title>
-<meta name="claude:search" content="A colorful one-page website for The Center After School Plus, an after-school program offering homework help, STEM, art, sports, music and mentoring. Parents browse programs, see a sample daily schedule, play a pack-the-backpack activity picker, and send an enrollment request through WhatsApp. Playful illustrated design in sunny yellow, coral and navy, like a kids' learning center landing page.">
-<meta name="description" content="The Center After School Plus — homework help, creativity, movement and mentoring in a safe, joyful space after the bell rings.">
+<title>After School Plus</title>
+<meta name="claude:search" content="A colorful one-page website for After School Plus, an educational and child-development center in Kfarshima, Lebanon. Parents read about academic support, specialists and activities, meet the founder, pick what their child needs, and send an inquiry through WhatsApp. Playful illustrated design in sunny yellow, coral and navy, like a kids' learning center landing page.">
+<meta name="description" content="After School Plus in Kfarshima, Lebanon: homework help, tutoring, specialized developmental support and creative activities for children and teenagers, in one place.">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@
   /* HERO */
   .hero{position:relative;min-height:100vh;padding:140px 0 80px;display:flex;align-items:center;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
-  .hero h1{font-size:clamp(2.8rem,6.2vw,5.6rem);font-weight:800}
+  .hero h1{font-size:clamp(2.6rem,5.2vw,4.7rem);font-weight:800}
   .hero h1 .plus{display:inline-block;color:var(--coral);transform-origin:center;animation:spin 9s cubic-bezier(.7,0,.3,1) infinite}
   .hero h1 .hl{position:relative;white-space:nowrap}
   .hero h1 .hl svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.38em;overflow:visible}
@@ -153,7 +153,7 @@
   .bp-msg{margin-top:.9rem;font-weight:600;color:var(--ink-2);min-height:1.5em}
 
   /* WHY */
-  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
   .why{padding:1.8rem;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);transition:transform .3s}
   .why:hover{transform:translateY(-6px)}
   .why svg{width:46px;height:46px;margin-bottom:1.1rem}
@@ -172,8 +172,7 @@
   .tile.tall{grid-row:span 2} .tile.wide{grid-column:span 2}
   .tile .art{font-size:4.5rem;transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 10px 20px rgba(0,0,0,.2))}
   .tile:hover .art{transform:scale(1.18) rotate(-6deg)}
-  .tile .cap{position:absolute;inset:auto 0 0;padding:1rem 1.1rem;background:linear-gradient(transparent,rgba(27,47,94,.75));font-weight:700;transform:translateY(100%);transition:transform .4s}
-  .tile:hover .cap{transform:none}
+  .tile .cap{position:absolute;inset:auto 0 0;padding:1rem 1.1rem;background:linear-gradient(transparent,rgba(27,47,94,.75));font-weight:700;font-size:1.1rem}
   .tile .dots{position:absolute;inset:0;z-index:-1;opacity:.25;background-image:radial-gradient(#fff 1.5px,transparent 1.6px);background-size:18px 18px}
 
   /* FAQ */
@@ -234,6 +233,37 @@
   .foot a{color:var(--cream)}
   .fine{border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem}
 
+  /* OWNER CONTENT */
+  [hidden]{display:none!important}
+  .about-p{color:var(--muted);font-size:1.1rem;margin-top:1rem}
+  .mv{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem}
+  .mv>div{padding:1.4rem;border-radius:var(--r)}
+  .mv h3{font-size:1.3rem;margin-bottom:.5rem}
+  .values-h{font-size:1.7rem;margin:4.5rem 0 1.2rem}
+  .values{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;list-style:none}
+  .values li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.1rem}
+  .values li::before{content:"+";display:block;font:800 2.2rem/1 var(--display);color:var(--c);margin-bottom:.5rem}
+  .values b{display:block;font-size:1.05rem}
+  .values span{color:var(--muted);font-size:.95rem}
+  .svc{margin:1.1rem 0 1.5rem;padding:0;list-style:none;display:grid;gap:.45rem;font-weight:600}
+  .svc li{display:flex;gap:.6rem}
+  .svc li::before{content:"+";color:var(--coral);font-weight:800}
+  .svc-cta{margin-top:auto;font-weight:700;padding:.7rem 0;position:relative;z-index:1}
+  .facts{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:1.3rem;margin-top:1.3rem}
+  .fact{display:flex;align-items:center;gap:1.1rem;background:var(--ink);color:var(--cream);border-radius:var(--r);padding:1.5rem}
+  .fact>b{font:800 4.4rem/.9 var(--display);color:var(--sun)}
+  .fact.lv{display:block;background:var(--sun);color:var(--ink)}
+  .fact .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+  .fact .tags span{background:var(--paper);font-weight:700;font-size:.85rem;padding:.35rem .75rem;border-radius:999px}
+  .step .when{font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--sun)}
+  .backpack .btn{margin-top:1rem}
+  .founder{background:var(--paper)}
+  .founder-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
+  .founder h2{font-size:clamp(2.5rem,5vw,4rem);margin:.8rem 0 .4rem}
+  .founder p{color:var(--muted);font-size:1.06rem;margin-top:1rem}
+  .founder .vision{color:var(--ink);background:#fff2d1;border-radius:18px;padding:1.2rem 1.3rem}
+  .portrait img{width:100%;height:auto;border-radius:32px;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--sun)}
+
   /* reveal */
   .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -242,8 +272,10 @@
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
 
   @media (max-width:980px){
-    .hero-grid,.about-grid,.builder,.faq-grid,.enroll .grid{grid-template-columns:1fr}
-    .prog-grid{grid-template-columns:1fr 1fr}
+    .hero-grid,.about-grid,.builder,.faq-grid,.enroll .grid,.founder-grid,.prog-grid,.facts{grid-template-columns:1fr}
+    .founder-grid{gap:2.5rem}
+    .portrait{max-width:420px}
+    .values{grid-template-columns:1fr 1fr}
     .why-grid{grid-template-columns:1fr 1fr}
     .gallery{grid-template-columns:repeat(2,1fr)}
     .contact-grid{grid-template-columns:1fr}
@@ -254,7 +286,8 @@
     .nav .bar{position:relative}
   }
   @media (max-width:620px){
-    .prog-grid,.why-grid{grid-template-columns:1fr}
+    .why-grid,.mv,.values{grid-template-columns:1fr}
+    .tile.rob{grid-row:auto;grid-column:span 2}
     .row{grid-template-columns:1fr}
     .step{grid-template-columns:1fr;gap:.4rem}
     .timeline{padding-left:48px}
@@ -275,18 +308,18 @@
 <!-- ===== NAV ===== -->
 <header class="nav" id="nav">
   <div class="wrap bar">
-    <a href="#top" class="logo" aria-label="The Center After School Plus, home">
+    <a href="#top" class="logo" aria-label="After School Plus, home">
       <img class="logo-mark" src="logo.jpg" alt="" width="48" height="48">
-      <span>The Center<small>After School Plus</small></span>
+      <span>After School Plus<small>Kfarshima, Lebanon</small></span>
     </a>
     <ul id="menu">
-      <li><a href="#plus">Why “Plus”</a></li>
-      <li><a href="#programs">Programs</a></li>
-      <li><a href="#day">A day here</a></li>
-      <li><a href="#gallery">Moments</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#founder">Founder</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#enroll" class="btn btn-primary">Enroll now</a>
+    <a href="#enroll" class="btn btn-primary">Register</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -296,17 +329,17 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow rv">After school, but better</span>
-      <h1 class="rv">Where the bell<br>rings in the <span class="hl">fun<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 20 C 80 5, 200 5, 295 18"/></svg></span><span class="plus">+</span></h1>
-      <p class="lead rv">Homework help, big ideas, art, movement and mentors who know your child by name. A safe, joyful place to land when the school day ends.</p>
+      <span class="eyebrow rv">Kfarshima, Lebanon</span>
+      <h1 class="rv">Everything your child needs after school, in <span class="hl">one place<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 20 C 80 5, 200 5, 295 18"/></svg></span><span class="plus">+</span></h1>
+      <p class="lead rv">A safe, welcoming and stimulating environment where children and teenagers learn, develop their skills, build confidence and discover their potential.</p>
       <div class="ctas rv">
-        <a href="#enroll" class="btn btn-primary">Save a spot <span aria-hidden="true">→</span></a>
-        <a href="#programs" class="btn btn-ghost">Explore programs</a>
+        <a href="#enroll" class="btn btn-primary">Book a trial session <span aria-hidden="true">→</span></a>
+        <a href="#services" class="btn btn-ghost">Explore our services</a>
       </div>
       <div class="badges rv">
-        <span class="badge"><i></i> Now enrolling</span>
-        <span class="badge">📚 Homework help daily</span>
-        <span class="badge">🍎 Healthy snacks</span>
+        <span class="badge">🎓 Kindergarten to terminal</span>
+        <span class="badge">👥 Small groups</span>
+        <span class="badge">🧠 Specialists on the team</span>
         <a class="badge wa-link" href="#" target="_blank" rel="noopener" style="text-decoration:none;background:#e7f8ee">💬 WhatsApp us</a>
       </div>
     </div>
@@ -332,15 +365,15 @@
 
       <div class="card-float" data-depth="-22" style="left:-2%;top:56%">
         <span class="ic" style="background:#e6f8f5">✏️</span>
-        <span>Homework done<small>before pickup</small></span>
+        <span>Homework help<small>up to 5 per group</small></span>
       </div>
       <div class="card-float" data-depth="30" style="right:-2%;top:8%">
         <span class="ic" style="background:#fff2d1">🎨</span>
-        <span>Studio time<small>paint · build · create</small></span>
+        <span>Arts &amp; crafts<small>explore · create</small></span>
       </div>
       <div class="card-float" data-depth="-14" style="right:6%;bottom:2%">
-        <span class="ic" style="background:#efeaff">⚽</span>
-        <span>Move &amp; play<small>every single day</small></span>
+        <span class="ic" style="background:#efeaff">💬</span>
+        <span>Specialized support<small>speech · psychomotor · psychology</small></span>
       </div>
     </div>
   </div>
@@ -348,72 +381,85 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span>Homework Help <b>+</b> STEM Lab <b>+</b> Art Studio <b>+</b> Sports &amp; Games <b>+</b> Reading Club <b>+</b> Music &amp; Dance <b>+</b> Mentoring <b>+</b> Healthy Snacks <b>+</b></span>
-    <span>Homework Help <b>+</b> STEM Lab <b>+</b> Art Studio <b>+</b> Sports &amp; Games <b>+</b> Reading Club <b>+</b> Music &amp; Dance <b>+</b> Mentoring <b>+</b> Healthy Snacks <b>+</b></span>
+    <span>Homework Assistance <b>+</b> Academic Reinforcement <b>+</b> One-to-one Tutoring <b>+</b> Speech Therapy <b>+</b> Psychomotor Therapy <b>+</b> Psychology <b>+</b> Arts &amp; Crafts <b>+</b> Music &amp; Piano <b>+</b> Robotics &amp; STEM <b>+</b></span>
+    <span>Homework Assistance <b>+</b> Academic Reinforcement <b>+</b> One-to-one Tutoring <b>+</b> Speech Therapy <b>+</b> Psychomotor Therapy <b>+</b> Psychology <b>+</b> Arts &amp; Crafts <b>+</b> Music &amp; Piano <b>+</b> Robotics &amp; STEM <b>+</b></span>
   </div>
 </div>
 
-<!-- ===== THE PLUS ===== -->
-<section class="sec" id="plus">
+<!-- ===== ABOUT ===== -->
+<section class="sec" id="about">
   <div class="wrap about-grid">
     <div class="big-plus rv" aria-hidden="true">
       <div class="arm a1">Learn</div>
-      <div class="arm a2">Create</div>
-      <div class="arm a3">Move</div>
-      <div class="arm a4">Belong</div>
+      <div class="arm a2">Grow</div>
+      <div class="arm a3">Discover</div>
+      <div class="arm a4">Achieve</div>
       <div class="arm core">+</div>
     </div>
     <div>
-      <span class="eyebrow rv">What makes us “Plus”</span>
-      <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">More than childcare.<br>A second home.</h2>
-      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin-top:1rem">The hours after school can be the best part of the day. We fill them with learning that sticks, play that builds confidence, and grown-ups who show up for every kid.</p>
-      <ul class="pill-list">
-        <li class="rv"><span class="n" style="background:var(--sun);color:var(--ink)">1</span><div><strong>Learn</strong><span>Homework support and reading time, so evenings at home stay calm.</span></div></li>
-        <li class="rv"><span class="n" style="background:var(--teal)">2</span><div><strong>Create</strong><span>Art, building and music projects that let imaginations run wild.</span></div></li>
-        <li class="rv"><span class="n" style="background:var(--coral)">3</span><div><strong>Move</strong><span>Games, sports and fresh air to burn energy the healthy way.</span></div></li>
-        <li class="rv"><span class="n" style="background:var(--grape)">4</span><div><strong>Belong</strong><span>Friendships, mentors and a community that cheers each other on.</span></div></li>
-      </ul>
+      <span class="eyebrow rv">About us</span>
+      <h2 class="rv" style="font-size:clamp(2.1rem,4.4vw,3.5rem);margin-top:.8rem">Every child is unique. So is the support they need.</h2>
+      <p class="rv about-p">After School Plus is a multidisciplinary educational and child-development center in Kfarshima, Lebanon. We bring education, developmental support and extracurricular activities together in one welcoming environment.</p>
+      <p class="rv about-p">We focus on the whole child, because academic achievement, emotional well-being, communication and social development are all interconnected.</p>
+      <div class="mv">
+        <div class="rv" style="background:#fff2d1"><h3>Our mission</h3><p>To create an inclusive and stimulating environment where every child is encouraged to learn, explore, develop and reach their full potential.</p></div>
+        <div class="rv" style="background:#dff6f3"><h3>Our vision</h3><p>To become a trusted space for children, teenagers and families, offering comprehensive educational and developmental support.</p></div>
+      </div>
     </div>
+  </div>
+  <div class="wrap">
+    <h3 class="rv values-h">Our values</h3>
+    <ul class="values">
+      <li class="rv" style="--c:var(--coral)"><b>Individuality</b><span>Every child is unique.</span></li>
+      <li class="rv" style="--c:var(--teal)"><b>Inclusion</b><span>Every child deserves opportunities to thrive.</span></li>
+      <li class="rv" style="--c:var(--sun)"><b>Care</b><span>We prioritize children’s well-being.</span></li>
+      <li class="rv" style="--c:var(--grape)"><b>Professionalism</b><span>We value qualified professionals and quality services.</span></li>
+      <li class="rv" style="--c:var(--leaf)"><b>Collaboration</b><span>We believe in working together with families.</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ===== PROGRAMS ===== -->
-<section class="sec programs" id="programs">
+<!-- ===== SERVICES ===== -->
+<section class="sec programs" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow rv">Programs</span>
-      <h2 class="rv">Six ways to spend an amazing afternoon.</h2>
-      <p class="rv">Every day mixes focus time with play time, so kids go home with homework done and stories to tell.</p>
+      <span class="eyebrow rv">Our services</span>
+      <h2 class="rv">Supporting every stage of learning.</h2>
+      <p class="rv">From early education to terminal classes, we accompany children and teenagers throughout their educational and developmental journey.</p>
     </div>
     <div class="prog-grid">
-      <article class="prog rv tilt" style="--c:#fff2d1"><div class="emoji">📚</div><h3>Homework Hub</h3><p>Quiet tables, patient helpers and a routine that turns “I don’t get it” into “I got it.”</p><div class="tags"><span>Daily</span><span>All grades</span></div></article>
-      <article class="prog rv tilt" style="--c:#dff6f3"><div class="emoji">🔬</div><h3>STEM Lab</h3><p>Hands-on experiments, building challenges and puzzles that make science feel like play.</p><div class="tags"><span>Build</span><span>Explore</span></div></article>
-      <article class="prog rv tilt" style="--c:#ffe3dc"><div class="emoji">🎨</div><h3>Art Studio</h3><p>Paint, sculpt, collage and craft. Every kid leaves with something they’re proud of.</p><div class="tags"><span>Create</span><span>Express</span></div></article>
-      <article class="prog rv tilt" style="--c:#efeaff"><div class="emoji">⚽</div><h3>Sports &amp; Games</h3><p>Team games, relays and active play that build teamwork and burn off the wiggles.</p><div class="tags"><span>Teamwork</span><span>Active</span></div></article>
-      <article class="prog rv tilt" style="--c:#e3efff"><div class="emoji">🎵</div><h3>Music &amp; Dance</h3><p>Rhythm, movement and performance to grow confidence and a little bit of stage magic.</p><div class="tags"><span>Rhythm</span><span>Confidence</span></div></article>
-      <article class="prog rv tilt" style="--c:#e4f7e6"><div class="emoji">🤝</div><h3>Mentoring</h3><p>Caring role models who listen, encourage and help kids set and reach their goals.</p><div class="tags"><span>Character</span><span>Goals</span></div></article>
+      <article class="prog rv tilt" style="--c:#fff2d1"><div class="emoji">📚</div><h3>Academic support</h3><p>Helping students build confidence, develop independence and achieve their academic goals.</p>
+        <ul class="svc"><li>Agenda and homework assistance</li><li>Academic reinforcement lessons</li><li>One-to-one tutoring</li><li>Subject-specific support</li></ul>
+        <a class="svc-cta" data-wa="Hi! I'd like to book a trial session for academic support at After School Plus." href="#enroll" target="_blank" rel="noopener">Book a trial session →</a></article>
+      <article class="prog rv tilt" style="--c:#efeaff"><div class="emoji">🧠</div><h3>Child development &amp; specialized support</h3><p>Individual support for communication, emotional, behavioral, motor or learning skills, adapted to each child after appropriate assessment.</p>
+        <ul class="svc"><li>Psychologist</li><li>Speech and language therapist</li><li>Psychomotor therapist</li></ul>
+        <a class="svc-cta" data-wa="Hi! I'd like to book a consultation with a specialist at After School Plus." href="#enroll" target="_blank" rel="noopener">Book a consultation →</a></article>
+      <article class="prog rv tilt" style="--c:#dff6f3"><div class="emoji">🎨</div><h3>Extracurricular activities</h3><p>Learning goes beyond books and classrooms. Children explore their interests, discover new talents and develop life skills.</p>
+        <ul class="svc"><li>Arts and crafts</li><li>Music and piano</li><li>Robotics and STEM</li></ul>
+        <a class="svc-cta" href="#activities">Discover our activities →</a></article>
+    </div>
+    <div class="facts">
+      <div class="rv fact"><b>5</b><span>students at most in each homework assistance group</span></div>
+      <div class="rv fact"><b>8</b><span>students at most in each academic reinforcement group</span></div>
+      <div class="rv fact lv"><strong>Academic support for all grade levels</strong><div class="tags"><span>Kindergarten</span><span>Primary</span><span>Intermediate</span><span>Secondary</span><span>Terminal GS</span><span>Terminal LS</span><span>Terminal SE</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ===== A DAY ===== -->
-<section class="sec day" id="day">
+<!-- ===== HOW IT WORKS ===== -->
+<section class="sec day" id="how">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow rv">A day at The Center</span>
-      <h2 class="rv">From the last bell to the big hug at pickup.</h2>
-      <p class="rv">A steady rhythm kids can count on, with room for surprises.</p>
+      <span class="eyebrow rv">How it works</span>
+      <h2 class="rv">From your first message to your child’s progress.</h2>
     </div>
     <div class="timeline" id="timeline">
       <div class="rail"><i id="railFill"></i></div>
-      <div class="step"><time>3:00</time><div><h3>Welcome &amp; check-in</h3><p>Kids arrive, drop their bags and share the highs and lows of their day.</p></div></div>
-      <div class="step"><time>3:15</time><div><h3>Snack break 🍎</h3><p>A healthy snack to refuel little brains and big appetites.</p></div></div>
-      <div class="step"><time>3:45</time><div><h3>Homework Hub</h3><p>Focused time with helpers on hand for reading, math and projects.</p></div></div>
-      <div class="step"><time>4:45</time><div><h3>Clubs &amp; activities</h3><p>STEM, art, music or sports. Kids choose and switch it up through the week.</p></div></div>
-      <div class="step"><time>5:30</time><div><h3>Free play &amp; wind-down</h3><p>Games, friends and calm corners until it’s time to go home.</p></div></div>
-      <div class="step"><time>6:00</time><div><h3>Pickup 👋</h3><p>A quick hello from staff about how the afternoon went.</p></div></div>
+      <div class="step"><strong class="when">Contact us</strong><div><h3>Tell us about your child</h3><p>Call, send a WhatsApp message or fill in the inquiry form.</p></div></div>
+      <div class="step"><strong class="when">Choose</strong><div><h3>Find the right service</h3><p>Our team helps you identify what suits your child best.</p></div></div>
+      <div class="step"><strong class="when">Meet</strong><div><h3>Trial session or consultation</h3><p>Book a trial session for academic support, or a consultation with a specialist.</p></div></div>
+      <div class="step"><strong class="when">Grow</strong><div><h3>Support made for them</h3><p>Tailored to your child’s needs, with open communication between our team and your family.</p></div></div>
     </div>
-    <p class="day-note">Sample schedule. Times may vary by day and age group.</p>
   </div>
 </section>
 
@@ -422,53 +468,71 @@
   <div class="wrap builder">
     <div>
       <span class="eyebrow rv">Try it</span>
-      <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Pack your child’s perfect afternoon.</h2>
-      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin:1rem 0 2rem">Tap what your kid loves and watch their backpack fill up. (Spoiler: we do all of it.)</p>
+      <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Pack your child’s backpack.</h2>
+      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin:1rem 0 2rem">Tap what your child needs, then send us the list on WhatsApp.</p>
       <div class="chips rv" id="chips">
-        <button class="chip" data-c="#ffb020" aria-pressed="false">📚 Reading</button>
-        <button class="chip" data-c="#1fb5a7" aria-pressed="false">🔬 Science</button>
-        <button class="chip" data-c="#ea4a3c" aria-pressed="false">🎨 Painting</button>
-        <button class="chip" data-c="#7b4fa6" aria-pressed="false">🎵 Music</button>
-        <button class="chip" data-c="#3d8bff" aria-pressed="false">⚽ Soccer</button>
-        <button class="chip" data-c="#4caf5a" aria-pressed="false">🧩 Puzzles</button>
-        <button class="chip" data-c="#e0548a" aria-pressed="false">💃 Dance</button>
-        <button class="chip" data-c="#1b2f5e" aria-pressed="false">🤖 Building</button>
-        <button class="chip" data-c="#f08a24" aria-pressed="false">✏️ Math</button>
-        <button class="chip" data-c="#2aa198" aria-pressed="false">🌱 Outdoors</button>
+        <button class="chip" type="button" data-c="#ffb020" aria-pressed="false">📚 Homework help</button>
+        <button class="chip" type="button" data-c="#f08a24" aria-pressed="false">✏️ Reinforcement lessons</button>
+        <button class="chip" type="button" data-c="#3d8bff" aria-pressed="false">🎯 One-to-one tutoring</button>
+        <button class="chip" type="button" data-c="#7b4fa6" aria-pressed="false">🧠 Psychologist</button>
+        <button class="chip" type="button" data-c="#e0548a" aria-pressed="false">💬 Speech therapy</button>
+        <button class="chip" type="button" data-c="#4caf5a" aria-pressed="false">🤸 Psychomotor therapy</button>
+        <button class="chip" type="button" data-c="#ea4a3c" aria-pressed="false">🎨 Arts &amp; crafts</button>
+        <button class="chip" type="button" data-c="#1b2f5e" aria-pressed="false">🎹 Music &amp; piano</button>
+        <button class="chip" type="button" data-c="#1fb5a7" aria-pressed="false">🤖 Robotics &amp; STEM</button>
       </div>
     </div>
     <div class="backpack rv" aria-live="polite">
-      <h3>🎒 Today’s backpack <span id="bpCount">0 / 10</span></h3>
-      <div class="bp-items" id="bpItems"><p class="bp-empty">Empty… for now. Pick some activities!</p></div>
+      <h3>🎒 Your backpack <span id="bpCount">0 / 9</span></h3>
+      <div class="bp-items" id="bpItems"><p class="bp-empty">Empty for now. Pick what your child needs.</p></div>
       <div class="meter"><i id="meter"></i></div>
       <p class="bp-msg" id="bpMsg"></p>
+      <a class="btn btn-primary btn-wa" id="bpSend" href="#" target="_blank" rel="noopener" hidden>Ask about these on WhatsApp →</a>
     </div>
   </div>
 </section>
 
 <!-- ===== WHY ===== -->
-<section class="sec" style="padding-top:0">
+<section class="sec" id="why" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow rv">Why families choose us</span>
-      <h2 class="rv">Peace of mind for you. A great time for them.</h2>
+      <span class="eyebrow rv">Why After School Plus</span>
+      <h2 class="rv">We don’t just support learning. We support the individual behind it.</h2>
     </div>
     <div class="why-grid">
-      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"><path d="M24 4 L40 10 V22 C40 33 33 41 24 44 C15 41 8 33 8 22 V10Z" fill="#dff6f3"/><path d="M17 24 L22 29 L31 19" stroke-linecap="round"/></svg><h3>Safe &amp; supervised</h3><p>A secure space with caring staff keeping watch the whole afternoon.</p></div>
-      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="4" fill="#fff2d1"/><path d="M6 18 H42 M16 26 H32 M16 31 H26" stroke-linecap="round"/></svg><h3>Homework handled</h3><p>Dedicated study time so evenings at home are for family.</p></div>
-      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"><circle cx="17" cy="17" r="7" fill="#ffe3dc"/><circle cx="33" cy="19" r="6" fill="#efeaff"/><path d="M5 40 C5 31 11 27 17 27 C23 27 29 31 29 40 M27 32 C29 29 31 28 33 28 C38 28 43 31 43 40" stroke-linecap="round"/></svg><h3>Caring mentors</h3><p>Role models who know every child by name and celebrate their wins.</p></div>
-      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"><path d="M24 42 C14 36 6 29 6 19 C6 12 11 8 16 8 C20 8 23 10 24 13 C25 10 28 8 32 8 C37 8 42 12 42 19 C42 29 34 36 24 42Z" fill="#e4f7e6"/></svg><h3>Healthy habits</h3><p>Nutritious snacks, active play and space to talk about feelings.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#efeaff"/><circle cx="33" cy="19" r="6" fill="#ffe3dc"/><path d="M5 40 C5 31 11 27 17 27 C23 27 29 31 29 40 M27 32 C29 29 31 28 33 28 C38 28 43 31 43 40" stroke-linecap="round"/></svg><h3>Multidisciplinary environment</h3><p>Educators and specialized professionals work together on the different sides of a child’s development.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 L30 18 L45 19 L33 29 L37 44 L24 35 L11 44 L15 29 L3 19 L18 18Z" fill="#fff2d1"/></svg><h3>Individualized attention</h3><p>We consider each child’s abilities, learning needs and developmental pace.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="4" fill="#dff6f3"/><path d="M14 18 H34 M14 25 H27 M16 34 L12 43 M32 34 L36 43" stroke-linecap="round"/></svg><h3>Small learning groups</h3><p>Small groups encourage participation and leave time for every student.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M24 42 C14 36 6 29 6 19 C6 12 11 8 16 8 C20 8 23 10 24 13 C25 10 28 8 32 8 C37 8 42 12 42 19 C42 29 34 36 24 42Z" fill="#e4f7e6"/></svg><h3>Holistic approach</h3><p>Intellectual, emotional, social and personal development all count, and all connect.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M6 8 H42 V32 H24 L14 41 V32 H6Z" fill="#e3efff"/><path d="M15 17 H33 M15 24 H27" stroke-linecap="round"/></svg><h3>Partnership with parents</h3><p>Open communication with families helps us understand and support each child’s journey.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M6 22 L24 7 L42 22 V42 H6Z" fill="#ffe3dc"/><path d="M19 42 V29 H29 V42"/></svg><h3>Supportive space</h3><p>A welcoming place where children and teenagers feel encouraged to explore and grow.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ===== GALLERY ===== -->
-<section class="sec" id="gallery" style="padding-top:0">
+<!-- ===== FOUNDER ===== -->
+<section class="sec founder" id="founder">
+  <div class="wrap founder-grid">
+    <div class="portrait rv"><img src="farah-attieh.jpg" alt="Farah Attieh, founder of After School Plus" width="595" height="630"></div>
+    <div>
+      <span class="eyebrow rv">Meet the founder</span>
+      <h2 class="rv">Farah Attieh</h2>
+      <p class="rv">Farah holds a Master’s degree in Social and Economic Development and a degree in French Literature. With over 10 years of experience in the humanitarian and development sector, she brings a multidisciplinary perspective to education, personal growth and child development.</p>
+      <p class="rv">With additional training in psychoanalysis, she believes in a holistic approach that recognizes each child as a unique individual, with their own emotional, social, intellectual and developmental needs.</p>
+      <p class="rv">She has always worked closely with children and parents, building relationships on trust, understanding and collaboration. She founded After School Plus so that children and teenagers are supported not only academically, but also emotionally and socially.</p>
+      <p class="rv vision"><b>Her vision:</b> to help every child discover their strengths, build confidence, develop their potential and grow into their best selves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACTIVITIES ===== -->
+<section class="sec" id="activities">
   <div class="wrap">
     <div class="ig-head">
       <div>
-        <span class="eyebrow rv">Moments</span>
-        <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Life at The Center.</h2>
+        <span class="eyebrow rv">Activities</span>
+        <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Learning beyond books.</h2>
+        <p class="rv about-p" style="max-width:36rem">Through creativity, exploration and play, children develop imagination, independence, teamwork and confidence.</p>
       </div>
       <a class="ig-profile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="text-decoration:none">
         <span class="ig-ring"><img src="logo.jpg" alt="" width="68" height="68"></span>
@@ -476,14 +540,11 @@
       </a>
     </div>
     <div class="gallery">
-      <a class="tile tall rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--coral)"><span class="dots"></span><span class="art">🎨</span><span class="cap">Masterpieces in progress</span></a>
-      <a class="tile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--teal)"><span class="dots"></span><span class="art">🔬</span><span class="cap">Science Fridays</span></a>
-      <a class="tile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--sun)"><span class="dots"></span><span class="art">📚</span><span class="cap">Reading corner</span></a>
-      <a class="tile tall rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--grape)"><span class="dots"></span><span class="art">🎵</span><span class="cap">Music &amp; movement</span></a>
-      <a class="tile wide rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--sky)"><span class="dots"></span><span class="art">⚽🏀</span><span class="cap">Game time!</span></a>
-      <a class="tile wide rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--leaf)"><span class="dots"></span><span class="art">🎉🧁</span><span class="cap">Celebrations &amp; special days</span></a>
-      <a class="tile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--ink)"><span class="dots"></span><span class="art">🤖</span><span class="cap">Builders club</span></a>
-      <a class="tile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:#e0548a"><span class="dots"></span><span class="art">🌻</span><span class="cap">Outdoor adventures</span></a>
+      <div class="tile tall rv" style="background:var(--coral)"><span class="dots"></span><span class="art" aria-hidden="true">🎨</span><span class="cap">Arts &amp; crafts</span></div>
+      <div class="tile  rv" style="background:var(--teal)"><span class="dots"></span><span class="art" aria-hidden="true">🎵</span><span class="cap">Music</span></div>
+      <div class="tile  rv" style="background:var(--grape)"><span class="dots"></span><span class="art" aria-hidden="true">🎹</span><span class="cap">Piano</span></div>
+      <div class="tile tall rob rv" style="background:var(--ink)"><span class="dots"></span><span class="art" aria-hidden="true">🤖</span><span class="cap">Robotics</span></div>
+      <div class="tile wide rv" style="background:var(--sky)"><span class="dots"></span><span class="art" aria-hidden="true">🔬</span><span class="cap">STEM activities</span></div>
     </div>
   </div>
 </section>
@@ -494,15 +555,18 @@
     <div>
       <span class="eyebrow rv">FAQ</span>
       <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Questions parents ask.</h2>
-      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin-top:1rem">Don’t see yours? Send us a message on Instagram or give us a call. We love to chat.</p>
+      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin-top:1rem">Don’t see yours? Call us or send a message on WhatsApp.</p>
     </div>
     <div class="rv">
-      <details open><summary>What ages do you serve? <span class="pm">+</span></summary><p>We welcome school-age children, <span class="todo" data-k="ages">ages 5–12</span>. Reach out if you’re not sure your child fits, and we’ll talk it through.</p></details>
-      <details><summary>What are your hours? <span class="pm">+</span></summary><p>Our program runs <span class="todo" data-k="hours">Monday to Friday, from school dismissal until 6:00 PM</span>.</p></details>
-      <details><summary>Do you help with homework? <span class="pm">+</span></summary><p>Yes. Homework Hub is part of every day, with staff on hand to guide, encourage and check in.</p></details>
-      <details><summary>Are snacks included? <span class="pm">+</span></summary><p>A healthy afternoon snack is part of the daily routine. Let us know about allergies or dietary needs when you enroll.</p></details>
-      <details><summary>How do I enroll? <span class="pm">+</span></summary><p>Fill in the form below, or message us on <a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a> or Instagram. We’ll answer your questions and set up a visit.</p></details>
-      <details><summary>Where are you located? <span class="pm">+</span></summary><p>Tap “Get directions” in the Visit us section below to open our exact location in Google Maps.</p></details>
+      <details open><summary>Which age groups do you welcome? <span class="pm">+</span></summary><p>Children and teenagers across different educational levels, including secondary and terminal students. Specific services are adapted to the relevant age groups.</p></details>
+      <details><summary>Do you offer homework assistance? <span class="pm">+</span></summary><p>Yes. We provide homework assistance, agenda follow-up and academic reinforcement.</p></details>
+      <details><summary>Do you offer individual tutoring? <span class="pm">+</span></summary><p>Yes. One-to-one tutoring is available according to the student’s academic needs.</p></details>
+      <details><summary>How many students are in each group? <span class="pm">+</span></summary><p>Homework assistance groups have up to 5 students, and academic reinforcement groups have up to 8.</p></details>
+      <details><summary>Can I book an appointment with a specialist? <span class="pm">+</span></summary><p>Yes. <a class="wa-link" href="#" target="_blank" rel="noopener">Contact us</a> to ask about consultations and specialized support services.</p></details>
+      <details><summary>Do you organize extracurricular activities? <span class="pm">+</span></summary><p>Yes. We offer creative and educational activities, including arts and crafts, music, piano, and robotics and STEM.</p></details>
+      <details><summary>What are your opening hours? <span class="pm">+</span></summary><p><span class="todo" data-k="hours">Monday to Friday, from school dismissal until 6:00 PM</span>.</p></details>
+      <details><summary>How can I register? <span class="pm">+</span></summary><p>Contact us by phone or <a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>, or complete the inquiry form below. Our team will help you identify the most suitable service.</p></details>
+      <details><summary>Where are you located? <span class="pm">+</span></summary><p>In Kfarshima, Lebanon. Tap “Get directions” below to open our exact location in Google Maps.</p></details>
     </div>
   </div>
 </section>
@@ -511,8 +575,8 @@
 <section class="sec enroll" id="enroll">
   <div class="wrap grid">
     <div>
-      <h2 class="rv">Spots fill up.<br>Grab yours. <span style="color:var(--sun)">+</span></h2>
-      <p class="rv">Tell us a little about your family and we’ll get back to you to schedule a visit and answer every question.</p>
+      <h2 class="rv">Let’s find the right fit. <span style="color:var(--sun)">+</span></h2>
+      <p class="rv">Tell us a little about your child, and our team will help you identify the most suitable service.</p>
     </div>
     <div class="rv">
       <form id="form" novalidate>
@@ -523,10 +587,13 @@
         <div class="row">
           <label>Child’s first name<input id="f-child" name="child" required></label>
           <label>Child’s grade<select id="f-grade" name="grade" required>
-            <option value="">Choose…</option><option>KG1</option><option>KG2</option><option>KG3</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+            <option value="">Choose…</option><option>KG1</option><option>KG2</option><option>KG3</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10 (1st secondary)</option><option>Grade 11 (2nd secondary)</option><option>Terminal GS</option><option>Terminal LS</option><option>Terminal SE</option><option>Other</option>
           </select></label>
         </div>
-        <label>Anything we should know?<textarea id="f-notes" name="notes" placeholder="Allergies, interests, days you need…"></textarea></label>
+        <label>What are you looking for?<select id="f-service" name="service" required>
+            <option value="">Choose…</option><option>Homework assistance</option><option>Academic reinforcement</option><option>One-to-one tutoring</option><option>Consultation with a specialist</option><option>Extracurricular activities</option><option>Not sure yet</option>
+        </select></label>
+        <label>Anything we should know?<textarea id="f-notes" name="notes" placeholder="Subjects, interests, days that suit you…"></textarea></label>
         <button class="btn btn-primary btn-wa" type="submit" style="justify-content:center"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg> Send on WhatsApp</button>
         <p class="form-note">Prepares a WhatsApp message to <span dir="ltr">+961 70 953 001</span> with your details. Nothing is stored on this page.</p>
       </form>
@@ -546,9 +613,9 @@
       <h2 class="rv">Come say hi.</h2>
     </div>
     <div class="contact-grid">
-      <a class="cbox rv lnk" id="mapLink" href="#" target="_blank" rel="noopener"><span class="k">📍 Location</span><span class="v">Get directions →</span><span class="sub">Opens in Google Maps</span></a>
+      <a class="cbox rv lnk" id="mapLink" href="#" target="_blank" rel="noopener"><span class="k">📍 Location</span><span class="v">Kfarshima, Lebanon</span><span class="sub">Get directions in Google Maps →</span></a>
       <a class="cbox rv lnk wa-box" id="waLink" href="#" target="_blank" rel="noopener"><span class="k">💬 WhatsApp</span><span class="v" dir="ltr" data-k="phone">+961 70 953 001</span><span class="sub">Tap to chat with us</span></a>
-      <a class="cbox rv lnk" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener"><span class="k">📸 Instagram</span><span class="v">@centerafterschoolplus</span><span class="sub">Follow our daily moments</span></a>
+      <a class="cbox rv lnk" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener"><span class="k">📸 Instagram</span><span class="v">@centerafterschoolplus</span><span class="sub">Follow our latest news</span></a>
     </div>
     <a class="map rv" id="mapArt" href="#" target="_blank" rel="noopener" aria-label="Open our location in Google Maps">
       <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -566,7 +633,7 @@
           <path d="M-9 -72 H9 M0 -81 V-63" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
         </g>
       </svg>
-      <div class="map-pin"><img class="logo-mark" src="logo.jpg" alt="" width="48" height="48"><div><b>The Center · After School Plus</b><span dir="ltr">33°49′14″N 35°31′38″E · tap for the map</span></div></div>
+      <div class="map-pin"><img class="logo-mark" src="logo.jpg" alt="" width="48" height="48"><div><b>After School Plus, Kfarshima</b><span dir="ltr">33°49′14″N 35°31′38″E · tap for the map</span></div></div>
     </a>
   </div>
 </section>
@@ -575,11 +642,11 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a href="#top" class="logo"><img class="logo-mark" src="logo.jpg" alt="" width="48" height="48"><span>The Center<small style="color:rgba(255,247,234,.6)">After School Plus</small></span></a>
+      <a href="#top" class="logo"><img class="logo-mark" src="logo.jpg" alt="" width="48" height="48"><span>After School Plus<small style="color:rgba(255,247,234,.6)">Kfarshima, Lebanon</small></span></a>
       <a href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener">Instagram ↗</a>
     </div>
-    <div class="foot"><div class="huge">After school,<br>but <span>better+</span></div></div>
-    <div class="fine"><span>© <span id="yr"></span> The Center After School Plus</span><span>Made with ❤️ for curious kids</span></div>
+    <div class="foot"><div class="huge">Learn. Grow.<br>Discover. <span>Achieve.</span></div></div>
+    <div class="fine"><span>© <span id="yr"></span> After School Plus</span><span>Educating the mind, nurturing the individual, empowering the future.</span></div>
   </div>
 </footer>
 
@@ -591,7 +658,6 @@
    Once every value is real, set SHOW_TODO_HIGHLIGHT to false.
    ================================================================ */
 const CENTER = {
-  ages:     "ages 5–12",                                             // still to confirm
   hours:    "Monday to Friday, from school dismissal until 6:00 PM",  // still to confirm
   phone:    "+961 70 953 001",   // WhatsApp number, as shown on the site
   whatsapp: "96170953001",       // same number, digits only, for WhatsApp links
@@ -604,8 +670,9 @@ document.querySelectorAll("[data-k]").forEach(el=>{
   if(!SHOW_TODO_HIGHLIGHT) el.classList.remove("todo");
 });
 const waURL = (text)=>`https://wa.me/${CENTER.whatsapp}` + (text ? `?text=${encodeURIComponent(text)}` : "");
-const hello = "Hi! I found The Center After School Plus online and I'd like to know more.";
+const hello = "Hi! I found After School Plus online and I'd like to know more.";
 document.querySelectorAll("#waLink,#waFab,.wa-link").forEach(a=>a.href = waURL(hello));
+document.querySelectorAll("[data-wa]").forEach(a=>a.href = waURL(a.dataset.wa));
 document.getElementById("mapLink").href = `https://www.google.com/maps/dir/?api=1&destination=${CENTER.lat},${CENTER.lng}`;
 document.getElementById("mapArt").href = `https://www.google.com/maps/search/?api=1&query=${CENTER.lat},${CENTER.lng}`;
 document.getElementById("yr").textContent = new Date().getFullYear();
@@ -649,13 +716,15 @@ addEventListener("scroll",tlUpdate,{passive:true}); tlUpdate();
 
 /* backpack builder */
 const chips=[...document.querySelectorAll(".chip")], items=document.getElementById("bpItems"), meter=document.getElementById("meter"), msg=document.getElementById("bpMsg"), count=document.getElementById("bpCount");
-const lines=["","Great start! 🌟","Ooh, a well-rounded kid. 👏","Now that’s an afternoon! 🚀","They’re going to love it here. 💛","Full backpack, big smile. Every one of these happens at The Center! 🎉"];
+const bpSend=document.getElementById("bpSend");
 function renderBP(){
   const on=chips.filter(c=>c.getAttribute("aria-pressed")==="true");
-  items.innerHTML = on.length ? "" : '<p class="bp-empty">Empty… for now. Pick some activities!</p>';
+  items.innerHTML = on.length ? "" : '<p class="bp-empty">Empty for now. Pick what your child needs.</p>';
   on.forEach(c=>{const s=document.createElement("span");s.className="bp-item";s.style.background=c.dataset.c;s.textContent=c.textContent;items.appendChild(s)});
   const p=on.length/chips.length; meter.style.width=(p*100)+"%"; count.textContent=`${on.length} / ${chips.length}`;
-  msg.textContent = lines[Math.min(5, on.length===chips.length?5:Math.ceil(on.length/2.5))];
+  msg.textContent = on.length ? "All of this is available at After School Plus." : "";
+  bpSend.hidden = !on.length;
+  bpSend.href = waURL("Hi! I'd like to know more about these services at After School Plus:\n"+on.map(c=>"- "+c.textContent.replace(/^\S+\s/,"")).join("\n"));
   if(on.length===chips.length) confetti();
 }
 chips.forEach(c=>c.addEventListener("click",()=>{c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true");renderBP()}));
@@ -665,7 +734,7 @@ document.getElementById("form").addEventListener("submit",e=>{
   e.preventDefault(); const f=e.target;
   if(!f.checkValidity()){f.reportValidity();return}
   const d=Object.fromEntries(new FormData(f));
-  const text=`Hi! I'd like to enroll at The Center After School Plus.\n\nParent/guardian: ${d.parent}\nPhone: ${d.phone}\nChild: ${d.child}\nGrade: ${d.grade}\nNotes: ${d.notes||"-"}`;
+  const text=`Hi! I'd like to register at After School Plus.\n\nParent/guardian: ${d.parent}\nPhone: ${d.phone}\nChild: ${d.child}\nGrade: ${d.grade}\nLooking for: ${d.service}\nNotes: ${d.notes||"-"}`;
   document.getElementById("waSend").href = waURL(text);
   f.style.display="none"; document.getElementById("sent").classList.add("show"); confetti();
   f.reset();
