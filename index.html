@@ -197,10 +197,11 @@
   /* OWNER CONTENT */
   [hidden]{display:none!important}
   /* Sections with class "page" open alone from the menu; the rest is the home page */
-  [data-view="home"] #about,[data-view="home"] #services,[data-view="home"] #why,[data-view="home"] #founder,[data-view="about"] main>:not(#about),[data-view="services"] main>:not(#services),[data-view="why"] main>:not(#why),[data-view="founder"] main>:not(#founder){display:none}
+  [data-view="home"] #about,[data-view="home"] #services,[data-view="home"] #why,[data-view="home"] #founder,[data-view="home"] #faq,[data-view="about"] main>:not(#about),[data-view="services"] main>:not(#services),[data-view="why"] main>:not(#why),[data-view="founder"] main>:not(#founder),[data-view="faq"] main>:not(#faq){display:none}
   body:not([data-view="home"]) footer{margin-top:0}
   #services{padding-top:150px;border-radius:0}
-  #why,#founder{padding-top:150px}
+  #why,#founder,#faq{padding-top:150px}
+  #faq{min-height:82vh}
   #about{min-height:82vh;padding-top:150px;display:flex;align-items:center}
   .about-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
   .nav ul a[aria-current]{background:rgba(27,47,94,.09)}
@@ -446,13 +447,14 @@
   </div>
 </section>
 
-<!-- ===== FAQ ===== -->
-<section class="sec" id="faq" style="padding-top:0">
+<!-- ===== FAQ (its own page, opened from the menu) ===== -->
+<section class="sec page" id="faq">
   <div class="wrap faq-grid">
     <div>
       <span class="eyebrow rv">FAQ</span>
       <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Questions parents ask.</h2>
       <p class="rv" style="color:var(--muted);font-size:1.12rem;margin-top:1rem">Don’t see yours? Call us or send a message on WhatsApp.</p>
+      <div class="ctas rv about-cta"><a href="#enroll" class="btn btn-primary">Register</a><a href="#top" class="btn btn-ghost">← Back to home</a></div>
     </div>
     <div class="rv">
       <details open><summary>Which age groups do you welcome? <span class="pm">+</span></summary><p>Children and teenagers across different educational levels, including secondary and terminal students. Specific services are adapted to the relevant age groups.</p></details>
@@ -462,8 +464,8 @@
       <details><summary>Can I book an appointment with a specialist? <span class="pm">+</span></summary><p>Yes. <a class="wa-link" href="#" target="_blank" rel="noopener">Contact us</a> to ask about consultations and specialized support services.</p></details>
       <details><summary>Do you organize extracurricular activities? <span class="pm">+</span></summary><p>Yes. We offer creative and educational activities, including arts and crafts, music, piano, and robotics and STEM.</p></details>
       <details><summary>What are your opening hours? <span class="pm">+</span></summary><p><span data-k="hours">Monday to Friday, 3:00 PM to 7:00 PM, and Saturday, 9:00 AM to 1:00 PM</span>.</p></details>
-      <details><summary>How can I register? <span class="pm">+</span></summary><p>Contact us by phone or <a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>, or complete the inquiry form below. Our team will help you identify the most suitable service.</p></details>
-      <details><summary>Where are you located? <span class="pm">+</span></summary><p>In Kfarshima, Lebanon. Tap “Get directions” below to open our exact location in Google Maps.</p></details>
+      <details><summary>How can I register? <span class="pm">+</span></summary><p>Contact us by phone or <a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>, or complete the <a href="#enroll">inquiry form</a>. Our team will help you identify the most suitable service.</p></details>
+      <details><summary>Where are you located? <span class="pm">+</span></summary><p>In Kfarshima, Lebanon. See our <a href="#contact">exact location and directions</a>.</p></details>
     </div>
   </div>
 </section>
@@ -582,8 +584,8 @@ const burger=document.getElementById("burger");
 burger.addEventListener("click",()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
 document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");burger.setAttribute("aria-expanded",false)}));
 
-/* About, Services, Why and Founder open as their own pages; every other link shows the home page */
-const menuLinks={}; ["top","about","services","why","founder"].forEach(k=>menuLinks[k]=document.querySelector(`#menu a[href="#${k}"]`));
+/* About, Services, Why, Founder and FAQ open as their own pages; every other link shows the home page */
+const menuLinks={}; ["top","about","services","why","founder","faq"].forEach(k=>menuLinks[k]=document.querySelector(`#menu a[href="#${k}"]`));
 const target=hash=>hash.length>1 ? document.getElementById(hash.slice(1)) : null;
 function showView(hash){
   const el=target(hash), page=el&&el.closest(".page"), view=page?page.id:"home";
