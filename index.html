@@ -70,7 +70,7 @@
   .card-float{position:absolute;background:var(--paper);border-radius:20px;padding:1rem 1.1rem;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;align-items:center;gap:.8rem;font-weight:700;will-change:transform}
   a.card-float{color:inherit;text-decoration:none;z-index:1;transition:box-shadow .2s,border-color .2s}
   a.card-float:hover,a.card-float:focus-visible{border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
-  #academic{scroll-margin-top:110px}
+  #academic,#specialized{scroll-margin-top:110px}
   .card-float .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem}
   .card-float small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
   .shape{position:absolute;will-change:transform}
@@ -332,14 +332,14 @@
         <span class="ic" style="background:#e6f8f5" aria-hidden="true">✏️</span>
         <span>Homework help<small>up to 5 per group</small></span>
       </a>
-      <div aria-hidden="true" class="card-float" data-depth="30" style="right:-2%;top:8%">
-        <span class="ic" style="background:#fff2d1">🎨</span>
+      <a href="#activities" class="card-float" data-depth="30" style="right:-2%;top:8%">
+        <span class="ic" style="background:#fff2d1" aria-hidden="true">🎨</span>
         <span>Arts &amp; crafts<small>explore · create</small></span>
-      </div>
-      <div aria-hidden="true" class="card-float" data-depth="-14" style="right:6%;bottom:2%">
-        <span class="ic" style="background:#efeaff">💬</span>
+      </a>
+      <a href="#specialized" class="card-float" data-depth="-14" style="right:6%;bottom:2%">
+        <span class="ic" style="background:#efeaff" aria-hidden="true">💬</span>
         <span>Specialized support<small>speech · psychomotor · psychology</small></span>
-      </div>
+      </a>
     </div>
     <div class="facts">
       <div class="rv fact"><b>5</b><span>students at most in each homework assistance group</span></div>
@@ -384,7 +384,7 @@
       <article class="prog rv tilt" id="academic" style="--c:#fff2d1"><div class="emoji">📚</div><h3>Academic support</h3><p>Helping students build confidence, develop independence and achieve their academic goals.</p>
         <ul class="svc"><li>Agenda and homework assistance</li><li>Academic reinforcement lessons</li><li>One-to-one tutoring</li><li>Subject-specific support</li></ul>
         <a class="svc-cta" data-wa="Hi! I'd like to book a trial session for academic support at After School Plus." href="#enroll" target="_blank" rel="noopener">Book a trial session →</a></article>
-      <article class="prog rv tilt" style="--c:#efeaff"><div class="emoji">🧠</div><h3>Child development &amp; specialized support</h3><p>Individual support for communication, emotional, behavioral, motor or learning skills, adapted to each child after appropriate assessment.</p>
+      <article class="prog rv tilt" id="specialized" style="--c:#efeaff"><div class="emoji">🧠</div><h3>Child development &amp; specialized support</h3><p>Individual support for communication, emotional, behavioral, motor or learning skills, adapted to each child after appropriate assessment.</p>
         <ul class="svc"><li>Psychologist</li><li>Speech and language therapist</li><li>Psychomotor therapist</li></ul>
         <a class="svc-cta" data-wa="Hi! I'd like to book a consultation with a specialist at After School Plus." href="#enroll" target="_blank" rel="noopener">Book a consultation →</a></article>
       <article class="prog rv tilt" style="--c:#dff6f3"><div class="emoji">🎨</div><h3>Extracurricular activities</h3><p>Learning goes beyond books and classrooms. Children explore their interests, discover new talents and develop life skills.</p>
