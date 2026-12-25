@@ -197,10 +197,10 @@
   /* OWNER CONTENT */
   [hidden]{display:none!important}
   /* Sections with class "page" open alone from the menu; the rest is the home page */
-  [data-view="home"] #about,[data-view="home"] #services,[data-view="home"] #why,[data-view="about"] main>:not(#about),[data-view="services"] main>:not(#services),[data-view="why"] main>:not(#why){display:none}
+  [data-view="home"] #about,[data-view="home"] #services,[data-view="home"] #why,[data-view="home"] #founder,[data-view="about"] main>:not(#about),[data-view="services"] main>:not(#services),[data-view="why"] main>:not(#why),[data-view="founder"] main>:not(#founder){display:none}
   body:not([data-view="home"]) footer{margin-top:0}
   #services{padding-top:150px;border-radius:0}
-  #why{padding-top:150px}
+  #why,#founder{padding-top:150px}
   #about{min-height:82vh;padding-top:150px;display:flex;align-items:center}
   .about-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
   .nav ul a[aria-current]{background:rgba(27,47,94,.09)}
@@ -406,8 +406,8 @@
   </div>
 </section>
 
-<!-- ===== FOUNDER ===== -->
-<section class="sec founder" id="founder">
+<!-- ===== FOUNDER (its own page, opened from the menu) ===== -->
+<section class="sec founder page" id="founder">
   <div class="wrap founder-grid">
     <div class="portrait rv"><img src="farah-attieh.jpg" alt="Farah Attieh, founder of After School Plus" width="595" height="630"></div>
     <div>
@@ -417,6 +417,7 @@
       <p class="rv">With additional training in psychoanalysis, she believes in a holistic approach that recognizes each child as a unique individual, with their own emotional, social, intellectual and developmental needs.</p>
       <p class="rv">She has always worked closely with children and parents, building relationships on trust, understanding and collaboration. She founded After School Plus so that children and teenagers are supported not only academically, but also emotionally and socially.</p>
       <p class="rv vision"><b>Her vision:</b> to help every child discover their strengths, build confidence, develop their potential and grow into their best selves.</p>
+      <div class="ctas rv about-cta"><a href="#services" class="btn btn-primary">Explore our services</a><a href="#top" class="btn btn-ghost">← Back to home</a></div>
     </div>
   </div>
 </section>
@@ -581,8 +582,8 @@ const burger=document.getElementById("burger");
 burger.addEventListener("click",()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
 document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");burger.setAttribute("aria-expanded",false)}));
 
-/* About, Services and Why open as their own pages; every other link shows the home page */
-const menuLinks={}; ["top","about","services","why"].forEach(k=>menuLinks[k]=document.querySelector(`#menu a[href="#${k}"]`));
+/* About, Services, Why and Founder open as their own pages; every other link shows the home page */
+const menuLinks={}; ["top","about","services","why","founder"].forEach(k=>menuLinks[k]=document.querySelector(`#menu a[href="#${k}"]`));
 const target=hash=>hash.length>1 ? document.getElementById(hash.slice(1)) : null;
 function showView(hash){
   const el=target(hash), page=el&&el.closest(".page"), view=page?page.id:"home";
