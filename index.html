@@ -476,10 +476,10 @@
         </select></label>
         <label>Anything we should know?<textarea id="f-notes" name="notes" placeholder="Subjects, interests, days that suit you…"></textarea></label>
         <button class="btn btn-primary btn-wa" type="submit" style="justify-content:center"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg> Send on WhatsApp</button>
-        <p class="form-note">Prepares a WhatsApp message to <span dir="ltr">+961 70 953 001</span> with your details. Nothing is stored on this page.</p>
+        <p class="form-note">Opens WhatsApp with your details in a message to <span dir="ltr">+961 70 953 001</span>. Just press send there. Nothing is stored on this page.</p>
       </form>
       <div class="sent" id="sent" style="background:var(--paper);color:var(--ink);border-radius:28px">
-        <div class="big">🎉</div><h3>Your message is ready!</h3><p style="color:var(--muted);margin:0 auto 1.4rem;max-width:26rem">Tap below to open WhatsApp with your details filled in, then hit send. You can also message us directly at <b dir="ltr">+961 70 953 001</b>.</p>
+        <div class="big">🎉</div><h3>One last tap in WhatsApp</h3><p style="color:var(--muted);margin:0 auto 1.4rem;max-width:26rem">Your message is filled in. Just press send in WhatsApp. If it didn’t open, use the button below or message us at <b dir="ltr">+961 70 953 001</b>.</p>
         <a class="btn btn-primary btn-wa" id="waSend" href="#" target="_blank" rel="noopener" style="color:#fff">Open WhatsApp →</a>
       </div>
     </div>
@@ -592,8 +592,8 @@ document.getElementById("form").addEventListener("submit",e=>{
   if(!f.checkValidity()){f.reportValidity();return}
   const d=Object.fromEntries(new FormData(f));
   const text=`Hi! I'd like to register at After School Plus.\n\nParent/guardian: ${d.parent}\nPhone: ${d.phone}\nChild: ${d.child}\nGrade: ${d.grade}\nLooking for: ${d.service}\nNotes: ${d.notes||"-"}`;
-  document.getElementById("waSend").href = waURL(text);
-  f.style.display="none"; document.getElementById("sent").classList.add("show"); confetti();
+  const send=document.getElementById("waSend"); send.href = waURL(text);
+  f.style.display="none"; document.getElementById("sent").classList.add("show"); send.click(); confetti();
   f.reset();
 });
 
