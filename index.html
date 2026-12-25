@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Center · After School Plus</title>
+<meta name="claude:search" content="A colorful one-page website for The Center After School Plus, an after-school program offering homework help, STEM, art, sports, music and mentoring. Parents browse programs, see a sample daily schedule, play a pack-the-backpack activity picker, and send an enrollment request through WhatsApp. Playful illustrated design in sunny yellow, coral and navy, like a kids' learning center landing page.">
+<meta name="description" content="The Center After School Plus — homework help, creativity, movement and mentoring in a safe, joyful space after the bell rings.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2f5e; --ink-2:#2b2f5e; --cream:#fff7ea; --paper:#fffdf8;
+    --sun:#ffc93c; --coral:#ea4a3c; --teal:#1fb5a7; --sky:#6aa8ff; --grape:#7b4fa6; --leaf:#45ad55;
+    --muted:#5d6080; --line:rgba(27,47,94,.12);
+    --r:22px; --shadow:0 20px 50px -24px rgba(27,47,94,.35);
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --body:"Instrument Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img,svg{display:block}
+  a{color:inherit}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.02em}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+  .eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .2s, box-shadow .2s, background .2s;cursor:pointer;font:inherit;font-weight:700}
+  .btn-primary{background:var(--ink);color:var(--cream);box-shadow:5px 5px 0 var(--sun)}
+  .btn-primary:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sun)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+  .todo{background:linear-gradient(transparent 62%, rgba(255,201,60,.55) 62%);border-radius:2px}
+
+  /* NAV */
+  .nav{position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none}
+  .nav .bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .7rem .6rem 1.1rem;border-radius:999px;background:rgba(255,253,248,.78);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);box-shadow:0 10px 30px -20px rgba(27,47,94,.4);transition:transform .35s}
+  .nav.hide .bar{transform:translateY(-140%)}
+  .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.15rem}
+  .logo-mark{width:48px;height:48px;border-radius:14px;background:#fff;object-fit:contain;padding:2px;flex:none;box-shadow:0 0 0 1px var(--line)}
+  .logo small{display:block;font-family:var(--body);font-weight:600;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .nav ul{display:flex;gap:.25rem;list-style:none}
+  .nav ul a{display:block;padding:.55rem .9rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-2)}
+  .nav ul a:hover{background:rgba(27,47,94,.06)}
+  .nav .btn{padding:.7rem 1.15rem;box-shadow:none}
+  .burger{display:none;background:none;border:0;width:44px;height:44px;border-radius:50%;cursor:pointer}
+  .burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px;transition:.3s}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;padding:140px 0 80px;display:flex;align-items:center;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2.8rem,6.2vw,5.6rem);font-weight:800}
+  .hero h1 .plus{display:inline-block;color:var(--coral);transform-origin:center;animation:spin 9s cubic-bezier(.7,0,.3,1) infinite}
+  .hero h1 .hl{position:relative;white-space:nowrap}
+  .hero h1 .hl svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.38em;overflow:visible}
+  .hero h1 .hl path{stroke:var(--sun);stroke-width:10;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s .6s forwards ease-out}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes spin{0%,70%{transform:rotate(0)}85%,100%{transform:rotate(180deg)}}
+  .hero p.lead{font-size:clamp(1.08rem,1.6vw,1.3rem);color:var(--muted);max-width:34rem;margin:1.6rem 0 2.2rem}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.4rem}
+  .badge{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .85rem;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-weight:600;font-size:.88rem}
+  .badge i{width:9px;height:9px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(69,173,85,.2)}
+
+  .stage{position:relative;aspect-ratio:1/1.05;width:100%}
+  .blob{position:absolute;border-radius:40% 60% 55% 45% / 50% 45% 55% 50%;animation:morph 12s ease-in-out infinite alternate}
+  @keyframes morph{50%{border-radius:60% 40% 45% 55% / 40% 60% 40% 60%}}
+  .card-float{position:absolute;background:var(--paper);border-radius:20px;padding:1rem 1.1rem;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;align-items:center;gap:.8rem;font-weight:700;will-change:transform}
+  .card-float .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem}
+  .card-float small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+  .shape{position:absolute;will-change:transform}
+  .float{animation:bob 6s ease-in-out infinite}
+  @keyframes bob{50%{translate:0 -14px}}
+
+  /* MARQUEE */
+  .marquee{background:var(--ink);color:var(--cream);padding:1.15rem 0;overflow:hidden;transform:rotate(-1.5deg);margin:-10px -2vw 0;position:relative;z-index:2}
+  .marquee .track{display:flex;gap:2.5rem;width:max-content;animation:scroll 32s linear infinite;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.4vw,1.9rem)}
+  .marquee span{display:flex;align-items:center;gap:2.5rem;white-space:nowrap}
+  .marquee b{color:var(--sun);font-size:1.3em}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{position:relative}
+  .sec{padding:clamp(80px,12vw,150px) 0}
+  .sec-head{max-width:46rem;margin-bottom:3.5rem}
+  .sec-head h2{font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem}
+  .sec-head p{color:var(--muted);font-size:1.12rem;margin-top:1rem}
+
+  /* PLUS / ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .big-plus{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin-inline:auto}
+  .big-plus .arm{position:absolute;border-radius:28px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:clamp(1rem,1.7vw,1.3rem);text-align:center;padding:1rem;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .big-plus .a1{inset:0 33.3% 66.6% 33.3%;background:var(--sun)}
+  .big-plus .a2{inset:33.3% 0 33.3% 66.6%;background:var(--teal);color:#fff}
+  .big-plus .a3{inset:66.6% 33.3% 0 33.3%;background:var(--coral);color:#fff}
+  .big-plus .a4{inset:33.3% 66.6% 33.3% 0;background:var(--grape);color:#fff}
+  .big-plus .core{inset:33.3%;background:var(--ink);color:var(--sun);font-size:clamp(2.6rem,5vw,4rem)}
+  .big-plus:hover .a1{transform:translateY(-14px)} .big-plus:hover .a2{transform:translateX(14px)}
+  .big-plus:hover .a3{transform:translateY(14px)} .big-plus:hover .a4{transform:translateX(-14px)}
+  .big-plus:hover .core{transform:rotate(90deg)}
+  .pill-list{display:grid;gap:1rem;margin-top:2rem}
+  .pill-list li{list-style:none;display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.2rem;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+  .pill-list .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff}
+  .pill-list strong{display:block;font-size:1.05rem}
+  .pill-list span{color:var(--muted);font-size:.96rem}
+
+  /* PROGRAMS */
+  .programs{background:var(--paper);border-radius:48px 48px 0 0}
+  .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .prog{position:relative;padding:2rem;border-radius:var(--r);border:2px solid var(--ink);background:var(--c,#fff);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;transform-style:preserve-3d;min-height:290px;display:flex;flex-direction:column}
+  .prog:hover{box-shadow:8px 8px 0 var(--ink)}
+  .prog .emoji{font-size:2.6rem;width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.7);display:grid;place-items:center;border:2px solid var(--ink);margin-bottom:1.4rem;transition:transform .4s}
+  .prog:hover .emoji{transform:rotate(-10deg) scale(1.08)}
+  .prog h3{font-size:1.65rem;margin-bottom:.6rem}
+  .prog p{color:var(--ink-2);opacity:.85}
+  .prog .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:1.3rem}
+  .prog .tags span{font-size:.78rem;font-weight:700;padding:.3rem .65rem;border-radius:999px;background:rgba(27,47,94,.08)}
+  .prog::after{content:"+";position:absolute;right:-10px;bottom:-60px;font-family:var(--display);font-weight:800;font-size:12rem;line-height:1;color:rgba(27,47,94,.06);pointer-events:none}
+
+  /* DAY TIMELINE */
+  .day{background:var(--ink);color:var(--cream);overflow:hidden}
+  .day .sec-head p{color:rgba(255,247,234,.7)}
+  .day .eyebrow{color:var(--sun)}
+  .timeline{position:relative;display:grid;gap:1.2rem;padding-left:64px}
+  .timeline .rail{position:absolute;left:22px;top:8px;bottom:8px;width:4px;border-radius:4px;background:rgba(255,255,255,.12)}
+  .timeline .rail i{position:absolute;inset:0 0 auto;height:0;border-radius:4px;background:linear-gradient(var(--sun),var(--coral),var(--grape))}
+  .step{position:relative;display:grid;grid-template-columns:150px 1fr;gap:1.5rem;align-items:center;padding:1.5rem 1.7rem;border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:background .4s, transform .4s;opacity:.45}
+  .step.on{opacity:1;background:rgba(255,255,255,.09)}
+  .step::before{content:"";position:absolute;left:-50px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid rgba(255,255,255,.25);transition:.4s}
+  .step.on::before{border-color:var(--sun);background:var(--sun);box-shadow:0 0 0 8px rgba(255,201,60,.18)}
+  .step time{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--sun)}
+  .step h3{font-size:1.4rem;margin-bottom:.25rem}
+  .step p{color:rgba(255,247,234,.72)}
+  .day-note{margin-top:2rem;color:rgba(255,247,234,.55);font-size:.9rem}
+
+  /* BUILD AFTERNOON */
+  .builder{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .chips{display:flex;flex-wrap:wrap;gap:.7rem}
+  .chip{padding:.8rem 1.15rem;border-radius:999px;border:2px solid var(--ink);background:var(--paper);font:inherit;font-weight:700;cursor:pointer;transition:.2s;display:flex;gap:.5rem;align-items:center}
+  .chip:hover{transform:translateY(-2px)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--cream);box-shadow:4px 4px 0 var(--sun)}
+  .backpack{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:32px;padding:2rem;min-height:360px;box-shadow:10px 10px 0 var(--teal)}
+  .backpack h3{font-size:1.6rem;display:flex;justify-content:space-between;align-items:center}
+  .backpack h3 span{font-family:var(--body);font-size:.85rem;font-weight:700;background:var(--sun);padding:.3rem .7rem;border-radius:999px}
+  .bp-items{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;min-height:120px;align-content:flex-start}
+  .bp-item{padding:.65rem 1rem;border-radius:16px;font-weight:700;color:#fff;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+  .bp-empty{color:var(--muted);font-style:italic}
+  .meter{height:14px;border-radius:999px;background:rgba(27,47,94,.08);overflow:hidden;margin-top:1.6rem}
+  .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun),var(--coral));border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .bp-msg{margin-top:.9rem;font-weight:600;color:var(--ink-2);min-height:1.5em}
+
+  /* WHY */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .why{padding:1.8rem;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);transition:transform .3s}
+  .why:hover{transform:translateY(-6px)}
+  .why svg{width:46px;height:46px;margin-bottom:1.1rem}
+  .why h3{font-size:1.25rem;margin-bottom:.4rem}
+  .why p{color:var(--muted);font-size:.96rem}
+
+  /* GALLERY */
+  .ig-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+  .ig-profile{display:flex;align-items:center;gap:1rem}
+  .ig-ring{width:74px;height:74px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--sun),var(--coral),var(--grape),var(--sun))}
+  .ig-ring img{width:100%;height:100%;border-radius:50%;background:#fff;object-fit:contain;border:3px solid var(--cream);display:block}
+  .ig-profile b{font-size:1.15rem;display:block}
+  .ig-profile span{color:var(--muted)}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:1rem}
+  .tile{position:relative;border-radius:var(--r);overflow:hidden;display:grid;place-items:center;text-decoration:none;color:#fff;isolation:isolate}
+  .tile.tall{grid-row:span 2} .tile.wide{grid-column:span 2}
+  .tile .art{font-size:4.5rem;transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 10px 20px rgba(0,0,0,.2))}
+  .tile:hover .art{transform:scale(1.18) rotate(-6deg)}
+  .tile .cap{position:absolute;inset:auto 0 0;padding:1rem 1.1rem;background:linear-gradient(transparent,rgba(27,47,94,.75));font-weight:700;transform:translateY(100%);transition:transform .4s}
+  .tile:hover .cap{transform:none}
+  .tile .dots{position:absolute;inset:0;z-index:-1;opacity:.25;background-image:radial-gradient(#fff 1.5px,transparent 1.6px);background-size:18px 18px}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}
+  details{border-bottom:2px solid var(--line);padding:1.3rem 0}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--display);font-weight:700;font-size:1.3rem}
+  summary::-webkit-details-marker{display:none}
+  summary .pm{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:1.4rem;transition:transform .35s, background .35s}
+  details[open] summary .pm{transform:rotate(45deg);background:var(--sun)}
+  details p{color:var(--muted);margin-top:.8rem;max-width:40rem}
+
+  /* ENROLL */
+  .enroll{background:var(--coral);color:#fff;border-radius:48px;margin:0 2vw;overflow:hidden}
+  .enroll .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .enroll h2{font-size:clamp(2.6rem,6vw,5rem)}
+  .enroll p{font-size:1.15rem;opacity:.92;margin-top:1rem;max-width:30rem}
+  form{background:var(--paper);color:var(--ink);border-radius:28px;padding:2rem;display:grid;gap:1rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  label{display:grid;gap:.35rem;font-weight:700;font-size:.88rem}
+  input,select,textarea{font:inherit;padding:.85rem 1rem;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);transition:border-color .2s, box-shadow .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,201,60,.45)}
+  textarea{resize:vertical;min-height:90px}
+  .form-note{font-size:.82rem;color:var(--muted)}
+  .sent{display:none;text-align:center;padding:2rem 1rem}
+  .sent.show{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+  .sent .big{font-size:4rem}
+  .sent h3{font-size:1.8rem;margin:.6rem 0}
+
+  /* CONTACT / FOOTER */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .cbox.lnk{text-decoration:none;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s}
+  .cbox.lnk:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+  .cbox .sub{color:var(--muted);font-size:.9rem;margin-top:.35rem}
+  .wa-box{background:#e7f8ee}
+  .map{position:relative;margin-top:1.4rem;border-radius:32px;overflow:hidden;border:2px solid var(--ink);height:420px;background:repeating-linear-gradient(45deg,#f3ecdd 0 14px,#efe6d3 14px 28px)}
+  a.map{display:block;text-decoration:none;color:var(--ink);transition:box-shadow .25s}
+  a.map:hover{box-shadow:8px 8px 0 var(--teal)}
+  .map svg{width:100%;height:100%;display:block}
+  .map-pin{position:absolute;left:1.2rem;bottom:1.2rem;display:flex;gap:.8rem;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:.7rem 1rem .7rem .7rem;box-shadow:5px 5px 0 var(--sun);pointer-events:none}
+  .map-pin b{display:block;font-size:.98rem}
+  .map-pin span:not(.logo-mark){color:var(--muted);font-size:.85rem}
+  .btn-wa{background:#1f9d55;border-color:#1f9d55;box-shadow:5px 5px 0 var(--ink)}
+  .btn-wa:hover{box-shadow:8px 8px 0 var(--ink)}
+  .wa-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(27,47,94,.5);border:3px solid var(--paper);transition:transform .25s}
+  .wa-fab:hover{transform:scale(1.08) rotate(-6deg)}
+  .wa-fab::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #25d366;animation:ring 2.4s ease-out infinite}
+  @keyframes ring{to{transform:scale(1.6);opacity:0}}
+  .wa-fab .tip{position:absolute;right:76px;white-space:nowrap;background:var(--ink);color:var(--cream);font-weight:700;font-size:.85rem;padding:.5rem .85rem;border-radius:999px;opacity:0;transform:translateX(8px);transition:.25s;pointer-events:none}
+  .wa-fab:hover .tip{opacity:1;transform:none}
+  .cbox{padding:1.8rem;border-radius:var(--r);border:2px solid var(--ink);background:var(--paper)}
+  .cbox .k{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .cbox .v{font-family:var(--display);font-weight:700;font-size:1.35rem;margin-top:.5rem;display:block;text-decoration:none}
+  footer{background:var(--ink);color:rgba(255,247,234,.7);padding:70px 0 40px;margin-top:clamp(80px,10vw,120px)}
+  .foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:flex-end}
+  .foot .logo{color:var(--cream)}
+  .foot .huge{font-family:var(--display);font-weight:800;font-size:clamp(3rem,11vw,9rem);line-height:.9;color:var(--cream);letter-spacing:-.04em;margin:2.5rem 0 2rem}
+  .foot .huge span{color:var(--sun)}
+  .foot a{color:var(--cream)}
+  .fine{border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* confetti canvas */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
+
+  @media (max-width:980px){
+    .hero-grid,.about-grid,.builder,.faq-grid,.enroll .grid{grid-template-columns:1fr}
+    .prog-grid{grid-template-columns:1fr 1fr}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .stage{max-width:520px;margin-inline:auto}
+    .nav ul,.nav .bar>.btn{display:none}
+    .burger{display:block}
+    .nav.open ul{display:flex;flex-direction:column;position:absolute;top:calc(100% + 10px);left:0;right:0;background:var(--paper);border-radius:24px;padding:.8rem;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .nav .bar{position:relative}
+  }
+  @media (max-width:620px){
+    .prog-grid,.why-grid{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    .step{grid-template-columns:1fr;gap:.4rem}
+    .timeline{padding-left:48px}
+    .timeline .rail{left:14px}
+    .step::before{left:-42px}
+    .tile.wide{grid-column:span 2}
+    .gallery{grid-auto-rows:160px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="wrap bar">
+    <a href="#top" class="logo" aria-label="The Center After School Plus, home">
+      <img class="logo-mark" src="logo.jpg" alt="" width="48" height="48">
+      <span>The Center<small>After School Plus</small></span>
+    </a>
+    <ul id="menu">
+      <li><a href="#plus">Why “Plus”</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#day">A day here</a></li>
+      <li><a href="#gallery">Moments</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#enroll" class="btn btn-primary">Enroll now</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rv">After school, but better</span>
+      <h1 class="rv">Where the bell<br>rings in the <span class="hl">fun<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 20 C 80 5, 200 5, 295 18"/></svg></span><span class="plus">+</span></h1>
+      <p class="lead rv">Homework help, big ideas, art, movement and mentors who know your child by name. A safe, joyful place to land when the school day ends.</p>
+      <div class="ctas rv">
+        <a href="#enroll" class="btn btn-primary">Save a spot <span aria-hidden="true">→</span></a>
+        <a href="#programs" class="btn btn-ghost">Explore programs</a>
+      </div>
+      <div class="badges rv">
+        <span class="badge"><i></i> Now enrolling</span>
+        <span class="badge">📚 Homework help daily</span>
+        <span class="badge">🍎 Healthy snacks</span>
+        <a class="badge wa-link" href="#" target="_blank" rel="noopener" style="text-decoration:none;background:#e7f8ee">💬 WhatsApp us</a>
+      </div>
+    </div>
+
+    <div class="stage rv" id="stage" aria-hidden="true">
+      <div class="blob" style="inset:8% 6% 6% 10%;background:var(--sun)"></div>
+      <div class="blob" style="inset:26% 30% 26% 26%;background:var(--coral);opacity:.9;animation-duration:9s"></div>
+      <!-- big illustrated kid-ish scene: books + rocket -->
+      <svg class="shape" data-depth="18" style="left:24%;top:16%;width:52%" viewBox="0 0 200 200">
+        <rect x="30" y="120" width="140" height="22" rx="6" fill="#1b2f5e"/>
+        <rect x="40" y="98" width="120" height="22" rx="6" fill="#1fb5a7"/>
+        <rect x="52" y="76" width="100" height="22" rx="6" fill="#7b4fa6"/>
+        <rect x="46" y="124" width="60" height="4" rx="2" fill="#ffc93c"/>
+        <rect x="56" y="102" width="50" height="4" rx="2" fill="#fff"/>
+        <path d="M100 18 C 118 30, 124 50, 118 70 L 82 70 C 76 50, 82 30, 100 18Z" fill="#fff" stroke="#1b2f5e" stroke-width="5"/>
+        <circle cx="100" cy="44" r="8" fill="#6aa8ff" stroke="#1b2f5e" stroke-width="4"/>
+        <path d="M82 60 L70 74 L84 72Z M118 60 L130 74 L116 72Z" fill="#ea4a3c" stroke="#1b2f5e" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M92 72 Q100 92 108 72" fill="#ffc93c" stroke="#1b2f5e" stroke-width="4"/>
+      </svg>
+      <svg class="shape float" data-depth="40" style="left:4%;top:8%;width:15%" viewBox="0 0 50 50"><path d="M25 2 L31 19 L48 19 L34 30 L39 47 L25 37 L11 47 L16 30 L2 19 L19 19Z" fill="#fff" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"/></svg>
+      <svg class="shape float" data-depth="-30" style="right:4%;top:40%;width:13%;animation-delay:-2s" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="#6aa8ff" stroke="#1b2f5e" stroke-width="3"/><path d="M4 25 H46 M25 4 C 12 16, 12 34, 25 46 M25 4 C 38 16, 38 34, 25 46" stroke="#1b2f5e" stroke-width="3" fill="none"/></svg>
+      <svg class="shape float" data-depth="25" style="left:8%;bottom:14%;width:12%;animation-delay:-4s" viewBox="0 0 50 50"><path d="M8 42 L25 6 L42 42Z" fill="#45ad55" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"/></svg>
+
+      <div class="card-float" data-depth="-22" style="left:-2%;top:56%">
+        <span class="ic" style="background:#e6f8f5">✏️</span>
+        <span>Homework done<small>before pickup</small></span>
+      </div>
+      <div class="card-float" data-depth="30" style="right:-2%;top:8%">
+        <span class="ic" style="background:#fff2d1">🎨</span>
+        <span>Studio time<small>paint · build · create</small></span>
+      </div>
+      <div class="card-float" data-depth="-14" style="right:6%;bottom:2%">
+        <span class="ic" style="background:#efeaff">⚽</span>
+        <span>Move &amp; play<small>every single day</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Homework Help <b>+</b> STEM Lab <b>+</b> Art Studio <b>+</b> Sports &amp; Games <b>+</b> Reading Club <b>+</b> Music &amp; Dance <b>+</b> Mentoring <b>+</b> Healthy Snacks <b>+</b></span>
+    <span>Homework Help <b>+</b> STEM Lab <b>+</b> Art Studio <b>+</b> Sports &amp; Games <b>+</b> Reading Club <b>+</b> Music &amp; Dance <b>+</b> Mentoring <b>+</b> Healthy Snacks <b>+</b></span>
+  </div>
+</div>
+
+<!-- ===== THE PLUS ===== -->
+<section class="sec" id="plus">
+  <div class="wrap about-grid">
+    <div class="big-plus rv" aria-hidden="true">
+      <div class="arm a1">Learn</div>
+      <div class="arm a2">Create</div>
+      <div class="arm a3">Move</div>
+      <div class="arm a4">Belong</div>
+      <div class="arm core">+</div>
+    </div>
+    <div>
+      <span class="eyebrow rv">What makes us “Plus”</span>
+      <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">More than childcare.<br>A second home.</h2>
+      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin-top:1rem">The hours after school can be the best part of the day. We fill them with learning that sticks, play that builds confidence, and grown-ups who show up for every kid.</p>
+      <ul class="pill-list">
+        <li class="rv"><span class="n" style="background:var(--sun);color:var(--ink)">1</span><div><strong>Learn</strong><span>Homework support and reading time, so evenings at home stay calm.</span></div></li>
+        <li class="rv"><span class="n" style="background:var(--teal)">2</span><div><strong>Create</strong><span>Art, building and music projects that let imaginations run wild.</span></div></li>
+        <li class="rv"><span class="n" style="background:var(--coral)">3</span><div><strong>Move</strong><span>Games, sports and fresh air to burn energy the healthy way.</span></div></li>
+        <li class="rv"><span class="n" style="background:var(--grape)">4</span><div><strong>Belong</strong><span>Friendships, mentors and a community that cheers each other on.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section class="sec programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">Programs</span>
+      <h2 class="rv">Six ways to spend an amazing afternoon.</h2>
+      <p class="rv">Every day mixes focus time with play time, so kids go home with homework done and stories to tell.</p>
+    </div>
+    <div class="prog-grid">
+      <article class="prog rv tilt" style="--c:#fff2d1"><div class="emoji">📚</div><h3>Homework Hub</h3><p>Quiet tables, patient helpers and a routine that turns “I don’t get it” into “I got it.”</p><div class="tags"><span>Daily</span><span>All grades</span></div></article>
+      <article class="prog rv tilt" style="--c:#dff6f3"><div class="emoji">🔬</div><h3>STEM Lab</h3><p>Hands-on experiments, building challenges and puzzles that make science feel like play.</p><div class="tags"><span>Build</span><span>Explore</span></div></article>
+      <article class="prog rv tilt" style="--c:#ffe3dc"><div class="emoji">🎨</div><h3>Art Studio</h3><p>Paint, sculpt, collage and craft. Every kid leaves with something they’re proud of.</p><div class="tags"><span>Create</span><span>Express</span></div></article>
+      <article class="prog rv tilt" style="--c:#efeaff"><div class="emoji">⚽</div><h3>Sports &amp; Games</h3><p>Team games, relays and active play that build teamwork and burn off the wiggles.</p><div class="tags"><span>Teamwork</span><span>Active</span></div></article>
+      <article class="prog rv tilt" style="--c:#e3efff"><div class="emoji">🎵</div><h3>Music &amp; Dance</h3><p>Rhythm, movement and performance to grow confidence and a little bit of stage magic.</p><div class="tags"><span>Rhythm</span><span>Confidence</span></div></article>
+      <article class="prog rv tilt" style="--c:#e4f7e6"><div class="emoji">🤝</div><h3>Mentoring</h3><p>Caring role models who listen, encourage and help kids set and reach their goals.</p><div class="tags"><span>Character</span><span>Goals</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== A DAY ===== -->
+<section class="sec day" id="day">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">A day at The Center</span>
+      <h2 class="rv">From the last bell to the big hug at pickup.</h2>
+      <p class="rv">A steady rhythm kids can count on, with room for surprises.</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="rail"><i id="railFill"></i></div>
+      <div class="step"><time>3:00</time><div><h3>Welcome &amp; check-in</h3><p>Kids arrive, drop their bags and share the highs and lows of their day.</p></div></div>
+      <div class="step"><time>3:15</time><div><h3>Snack break 🍎</h3><p>A healthy snack to refuel little brains and big appetites.</p></div></div>
+      <div class="step"><time>3:45</time><div><h3>Homework Hub</h3><p>Focused time with helpers on hand for reading, math and projects.</p></div></div>
+      <div class="step"><time>4:45</time><div><h3>Clubs &amp; activities</h3><p>STEM, art, music or sports. Kids choose and switch it up through the week.</p></div></div>
+      <div class="step"><time>5:30</time><div><h3>Free play &amp; wind-down</h3><p>Games, friends and calm corners until it’s time to go home.</p></div></div>
+      <div class="step"><time>6:00</time><div><h3>Pickup 👋</h3><p>A quick hello from staff about how the afternoon went.</p></div></div>
+    </div>
+    <p class="day-note">Sample schedule. Times may vary by day and age group.</p>
+  </div>
+</section>
+
+<!-- ===== BUILDER ===== -->
+<section class="sec" id="builder">
+  <div class="wrap builder">
+    <div>
+      <span class="eyebrow rv">Try it</span>
+      <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Pack your child’s perfect afternoon.</h2>
+      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin:1rem 0 2rem">Tap what your kid loves and watch their backpack fill up. (Spoiler: we do all of it.)</p>
+      <div class="chips rv" id="chips">
+        <button class="chip" data-c="#ffb020" aria-pressed="false">📚 Reading</button>
+        <button class="chip" data-c="#1fb5a7" aria-pressed="false">🔬 Science</button>
+        <button class="chip" data-c="#ea4a3c" aria-pressed="false">🎨 Painting</button>
+        <button class="chip" data-c="#7b4fa6" aria-pressed="false">🎵 Music</button>
+        <button class="chip" data-c="#3d8bff" aria-pressed="false">⚽ Soccer</button>
+        <button class="chip" data-c="#4caf5a" aria-pressed="false">🧩 Puzzles</button>
+        <button class="chip" data-c="#e0548a" aria-pressed="false">💃 Dance</button>
+        <button class="chip" data-c="#1b2f5e" aria-pressed="false">🤖 Building</button>
+        <button class="chip" data-c="#f08a24" aria-pressed="false">✏️ Math</button>
+        <button class="chip" data-c="#2aa198" aria-pressed="false">🌱 Outdoors</button>
+      </div>
+    </div>
+    <div class="backpack rv" aria-live="polite">
+      <h3>🎒 Today’s backpack <span id="bpCount">0 / 10</span></h3>
+      <div class="bp-items" id="bpItems"><p class="bp-empty">Empty… for now. Pick some activities!</p></div>
+      <div class="meter"><i id="meter"></i></div>
+      <p class="bp-msg" id="bpMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">Why families choose us</span>
+      <h2 class="rv">Peace of mind for you. A great time for them.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"><path d="M24 4 L40 10 V22 C40 33 33 41 24 44 C15 41 8 33 8 22 V10Z" fill="#dff6f3"/><path d="M17 24 L22 29 L31 19" stroke-linecap="round"/></svg><h3>Safe &amp; supervised</h3><p>A secure space with caring staff keeping watch the whole afternoon.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="4" fill="#fff2d1"/><path d="M6 18 H42 M16 26 H32 M16 31 H26" stroke-linecap="round"/></svg><h3>Homework handled</h3><p>Dedicated study time so evenings at home are for family.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"><circle cx="17" cy="17" r="7" fill="#ffe3dc"/><circle cx="33" cy="19" r="6" fill="#efeaff"/><path d="M5 40 C5 31 11 27 17 27 C23 27 29 31 29 40 M27 32 C29 29 31 28 33 28 C38 28 43 31 43 40" stroke-linecap="round"/></svg><h3>Caring mentors</h3><p>Role models who know every child by name and celebrate their wins.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48" fill="none" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"><path d="M24 42 C14 36 6 29 6 19 C6 12 11 8 16 8 C20 8 23 10 24 13 C25 10 28 8 32 8 C37 8 42 12 42 19 C42 29 34 36 24 42Z" fill="#e4f7e6"/></svg><h3>Healthy habits</h3><p>Nutritious snacks, active play and space to talk about feelings.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="sec" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="ig-head">
+      <div>
+        <span class="eyebrow rv">Moments</span>
+        <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Life at The Center.</h2>
+      </div>
+      <a class="ig-profile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="text-decoration:none">
+        <span class="ig-ring"><img src="logo.jpg" alt="" width="68" height="68"></span>
+        <span><b>@centerafterschoolplus</b><span>Follow us on Instagram →</span></span>
+      </a>
+    </div>
+    <div class="gallery">
+      <a class="tile tall rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--coral)"><span class="dots"></span><span class="art">🎨</span><span class="cap">Masterpieces in progress</span></a>
+      <a class="tile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--teal)"><span class="dots"></span><span class="art">🔬</span><span class="cap">Science Fridays</span></a>
+      <a class="tile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--sun)"><span class="dots"></span><span class="art">📚</span><span class="cap">Reading corner</span></a>
+      <a class="tile tall rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--grape)"><span class="dots"></span><span class="art">🎵</span><span class="cap">Music &amp; movement</span></a>
+      <a class="tile wide rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--sky)"><span class="dots"></span><span class="art">⚽🏀</span><span class="cap">Game time!</span></a>
+      <a class="tile wide rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--leaf)"><span class="dots"></span><span class="art">🎉🧁</span><span class="cap">Celebrations &amp; special days</span></a>
+      <a class="tile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:var(--ink)"><span class="dots"></span><span class="art">🤖</span><span class="cap">Builders club</span></a>
+      <a class="tile rv" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener" style="background:#e0548a"><span class="dots"></span><span class="art">🌻</span><span class="cap">Outdoor adventures</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow rv">FAQ</span>
+      <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Questions parents ask.</h2>
+      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin-top:1rem">Don’t see yours? Send us a message on Instagram or give us a call. We love to chat.</p>
+    </div>
+    <div class="rv">
+      <details open><summary>What ages do you serve? <span class="pm">+</span></summary><p>We welcome school-age children, <span class="todo" data-k="ages">ages 5–12</span>. Reach out if you’re not sure your child fits, and we’ll talk it through.</p></details>
+      <details><summary>What are your hours? <span class="pm">+</span></summary><p>Our program runs <span class="todo" data-k="hours">Monday to Friday, from school dismissal until 6:00 PM</span>.</p></details>
+      <details><summary>Do you help with homework? <span class="pm">+</span></summary><p>Yes. Homework Hub is part of every day, with staff on hand to guide, encourage and check in.</p></details>
+      <details><summary>Are snacks included? <span class="pm">+</span></summary><p>A healthy afternoon snack is part of the daily routine. Let us know about allergies or dietary needs when you enroll.</p></details>
+      <details><summary>How do I enroll? <span class="pm">+</span></summary><p>Fill in the form below, or message us on <a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a> or Instagram. We’ll answer your questions and set up a visit.</p></details>
+      <details><summary>Where are you located? <span class="pm">+</span></summary><p>Tap “Get directions” in the Visit us section below to open our exact location in Google Maps.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENROLL ===== -->
+<section class="sec enroll" id="enroll">
+  <div class="wrap grid">
+    <div>
+      <h2 class="rv">Spots fill up.<br>Grab yours. <span style="color:var(--sun)">+</span></h2>
+      <p class="rv">Tell us a little about your family and we’ll get back to you to schedule a visit and answer every question.</p>
+    </div>
+    <div class="rv">
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Parent / guardian name<input id="f-parent" name="parent" required autocomplete="name"></label>
+          <label>Phone<input id="f-phone" name="phone" type="tel" required autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>Child’s first name<input id="f-child" name="child" required></label>
+          <label>Child’s grade<select id="f-grade" name="grade" required>
+            <option value="">Choose…</option><option>KG1</option><option>KG2</option><option>KG3</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+          </select></label>
+        </div>
+        <label>Anything we should know?<textarea id="f-notes" name="notes" placeholder="Allergies, interests, days you need…"></textarea></label>
+        <button class="btn btn-primary btn-wa" type="submit" style="justify-content:center"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg> Send on WhatsApp</button>
+        <p class="form-note">Prepares a WhatsApp message to <span dir="ltr">+961 70 953 001</span> with your details. Nothing is stored on this page.</p>
+      </form>
+      <div class="sent" id="sent" style="background:var(--paper);color:var(--ink);border-radius:28px">
+        <div class="big">🎉</div><h3>Your message is ready!</h3><p style="color:var(--muted);margin:0 auto 1.4rem;max-width:26rem">Tap below to open WhatsApp with your details filled in, then hit send. You can also message us directly at <b dir="ltr">+961 70 953 001</b>.</p>
+        <a class="btn btn-primary btn-wa" id="waSend" href="#" target="_blank" rel="noopener" style="color:#fff">Open WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="sec" id="contact" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow rv">Visit us</span>
+      <h2 class="rv">Come say hi.</h2>
+    </div>
+    <div class="contact-grid">
+      <a class="cbox rv lnk" id="mapLink" href="#" target="_blank" rel="noopener"><span class="k">📍 Location</span><span class="v">Get directions →</span><span class="sub">Opens in Google Maps</span></a>
+      <a class="cbox rv lnk wa-box" id="waLink" href="#" target="_blank" rel="noopener"><span class="k">💬 WhatsApp</span><span class="v" dir="ltr" data-k="phone">+961 70 953 001</span><span class="sub">Tap to chat with us</span></a>
+      <a class="cbox rv lnk" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener"><span class="k">📸 Instagram</span><span class="v">@centerafterschoolplus</span><span class="sub">Follow our daily moments</span></a>
+    </div>
+    <a class="map rv" id="mapArt" href="#" target="_blank" rel="noopener" aria-label="Open our location in Google Maps">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1200" height="420" fill="#f3ecdd"/>
+        <g fill="#e6dcc6"><rect x="40" y="30" width="220" height="140" rx="18"/><rect x="300" y="30" width="180" height="90" rx="18"/><rect x="40" y="230" width="160" height="160" rx="18"/><rect x="760" y="40" width="200" height="120" rx="18"/><rect x="1000" y="40" width="170" height="200" rx="18"/><rect x="760" y="250" width="140" height="140" rx="18"/><rect x="940" y="290" width="230" height="100" rx="18"/><rect x="250" y="260" width="200" height="130" rx="18"/></g>
+        <g fill="#cfe8d4"><rect x="300" y="150" width="180" height="70" rx="18"/><circle cx="660" cy="350" r="50"/></g>
+        <path d="M0 205 C 300 190, 500 230, 1200 200" stroke="#fff" stroke-width="34" fill="none"/>
+        <path d="M600 0 C 590 140, 640 260, 610 420" stroke="#fff" stroke-width="28" fill="none"/>
+        <path d="M0 205 C 300 190, 500 230, 1200 200" stroke="#ffc93c" stroke-width="4" stroke-dasharray="18 14" fill="none"/>
+        <path d="M720 420 C 700 330, 720 280, 640 214" stroke="#1fb5a7" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/>
+        <g transform="translate(615 200)">
+          <ellipse cx="0" cy="6" rx="26" ry="8" fill="rgba(27,47,94,.2)"/>
+          <path d="M0 0 C -40 -50, -40 -110, 0 -110 C 40 -110, 40 -50, 0 0Z" fill="#ea4a3c" stroke="#1b2f5e" stroke-width="5"/>
+          <circle cx="0" cy="-72" r="18" fill="#1b2f5e"/>
+          <path d="M-9 -72 H9 M0 -81 V-63" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="map-pin"><img class="logo-mark" src="logo.jpg" alt="" width="48" height="48"><div><b>The Center · After School Plus</b><span dir="ltr">33°49′14″N 35°31′38″E · tap for the map</span></div></div>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="logo"><img class="logo-mark" src="logo.jpg" alt="" width="48" height="48"><span>The Center<small style="color:rgba(255,247,234,.6)">After School Plus</small></span></a>
+      <a href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+    <div class="foot"><div class="huge">After school,<br>but <span>better+</span></div></div>
+    <div class="fine"><span>© <span id="yr"></span> The Center After School Plus</span><span>Made with ❤️ for curious kids</span></div>
+  </div>
+</footer>
+
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg><span class="tip">Chat with us on WhatsApp</span></a>
+
+<script>
+/* ================================================================
+   EDIT YOUR DETAILS HERE. These fill every highlighted spot.
+   Once every value is real, set SHOW_TODO_HIGHLIGHT to false.
+   ================================================================ */
+const CENTER = {
+  ages:     "ages 5–12",                                             // still to confirm
+  hours:    "Monday to Friday, from school dismissal until 6:00 PM",  // still to confirm
+  phone:    "+961 70 953 001",   // WhatsApp number, as shown on the site
+  whatsapp: "96170953001",       // same number, digits only, for WhatsApp links
+  lat: 33.820626, lng: 35.527194 // map pin
+};
+const SHOW_TODO_HIGHLIGHT = true;
+
+document.querySelectorAll("[data-k]").forEach(el=>{
+  const v = CENTER[el.dataset.k]; if(v) el.textContent = v;
+  if(!SHOW_TODO_HIGHLIGHT) el.classList.remove("todo");
+});
+const waURL = (text)=>`https://wa.me/${CENTER.whatsapp}` + (text ? `?text=${encodeURIComponent(text)}` : "");
+const hello = "Hi! I found The Center After School Plus online and I'd like to know more.";
+document.querySelectorAll("#waLink,#waFab,.wa-link").forEach(a=>a.href = waURL(hello));
+document.getElementById("mapLink").href = `https://www.google.com/maps/dir/?api=1&destination=${CENTER.lat},${CENTER.lng}`;
+document.getElementById("mapArt").href = `https://www.google.com/maps/search/?api=1&query=${CENTER.lat},${CENTER.lng}`;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* nav: hide on scroll down, mobile menu */
+const nav = document.getElementById("nav"); let lastY = 0;
+addEventListener("scroll",()=>{const y=scrollY;nav.classList.toggle("hide",y>lastY&&y>300&&!nav.classList.contains("open"));lastY=y},{passive:true});
+const burger=document.getElementById("burger");
+burger.addEventListener("click",()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");burger.setAttribute("aria-expanded",false)}));
+
+/* reveal on scroll, staggered */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=((i%6)*70)+"ms";io.observe(el)});
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* hero parallax with the mouse */
+const stage=document.getElementById("stage");
+if(!reduce && matchMedia("(pointer:fine)").matches){
+  addEventListener("mousemove",e=>{
+    const x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5);
+    stage.querySelectorAll("[data-depth]").forEach(el=>{const d=+el.dataset.depth;el.style.transform=`translate(${x*d}px,${y*d}px)`});
+  });
+  /* 3D tilt on program cards */
+  document.querySelectorAll(".tilt").forEach(c=>{
+    c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+    c.addEventListener("mouseleave",()=>c.style.transform="");
+  });
+}
+
+/* timeline progress */
+const tl=document.getElementById("timeline"), fill=document.getElementById("railFill"), steps=[...tl.querySelectorAll(".step")];
+function tlUpdate(){
+  const r=tl.getBoundingClientRect(), mid=innerHeight*.6;
+  const p=Math.min(1,Math.max(0,(mid-r.top)/r.height));
+  fill.style.height=(p*100)+"%";
+  steps.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle("on",b.top+b.height/2<mid)});
+}
+addEventListener("scroll",tlUpdate,{passive:true}); tlUpdate();
+
+/* backpack builder */
+const chips=[...document.querySelectorAll(".chip")], items=document.getElementById("bpItems"), meter=document.getElementById("meter"), msg=document.getElementById("bpMsg"), count=document.getElementById("bpCount");
+const lines=["","Great start! 🌟","Ooh, a well-rounded kid. 👏","Now that’s an afternoon! 🚀","They’re going to love it here. 💛","Full backpack, big smile. Every one of these happens at The Center! 🎉"];
+function renderBP(){
+  const on=chips.filter(c=>c.getAttribute("aria-pressed")==="true");
+  items.innerHTML = on.length ? "" : '<p class="bp-empty">Empty… for now. Pick some activities!</p>';
+  on.forEach(c=>{const s=document.createElement("span");s.className="bp-item";s.style.background=c.dataset.c;s.textContent=c.textContent;items.appendChild(s)});
+  const p=on.length/chips.length; meter.style.width=(p*100)+"%"; count.textContent=`${on.length} / ${chips.length}`;
+  msg.textContent = lines[Math.min(5, on.length===chips.length?5:Math.ceil(on.length/2.5))];
+  if(on.length===chips.length) confetti();
+}
+chips.forEach(c=>c.addEventListener("click",()=>{c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true");renderBP()}));
+
+/* enrollment form -> WhatsApp message */
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault(); const f=e.target;
+  if(!f.checkValidity()){f.reportValidity();return}
+  const d=Object.fromEntries(new FormData(f));
+  const text=`Hi! I'd like to enroll at The Center After School Plus.\n\nParent/guardian: ${d.parent}\nPhone: ${d.phone}\nChild: ${d.child}\nGrade: ${d.grade}\nNotes: ${d.notes||"-"}`;
+  document.getElementById("waSend").href = waURL(text);
+  f.style.display="none"; document.getElementById("sent").classList.add("show"); confetti();
+  f.reset();
+});
+
+/* tiny confetti */
+const cv=document.getElementById("confetti"), cx=cv.getContext("2d"); let parts=[], raf;
+function confetti(){
+  if(reduce) return;
+  cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#ffc93c","#ea4a3c","#1fb5a7","#7b4fa6","#6aa8ff","#45ad55"];
+  for(let i=0;i<160;i++) parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:Math.random()*-16-4,s:Math.random()*8+5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],plus:Math.random()<.3,life:0});
+  cancelAnimationFrame(raf); (function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+      if(p.plus){cx.fillRect(-p.s/2,-p.s/6,p.s,p.s/3);cx.fillRect(-p.s/6,-p.s/2,p.s/3,p.s)}else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+      cx.restore()});
+    parts=parts.filter(p=>p.y<cv.height+40&&p.life<260);
+    if(parts.length) raf=requestAnimationFrame(tick); else cx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
