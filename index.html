@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>After School Plus</title>
-<meta name="claude:search" content="A colorful one-page website for After School Plus, an educational and child-development center in Kfarshima, Lebanon. Parents read about academic support, specialists and activities, meet the founder, pick what their child needs, and send an inquiry through WhatsApp. Playful illustrated design in sunny yellow, coral and navy, like a kids' learning center landing page.">
+<meta name="claude:search" content="A colorful one-page website for After School Plus, an educational and child-development center in Kfarshima, Lebanon. Parents read about academic support, specialists and activities, meet the founder, and send an inquiry through WhatsApp. Playful illustrated design in sunny yellow, coral and navy, like a kids' learning center landing page.">
 <meta name="description" content="After School Plus in Kfarshima, Lebanon: homework help, tutoring, specialized developmental support and creative activities for children and teenagers, in one place.">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme:light;
     --ink:#1b2f5e; --ink-2:#2b2f5e; --cream:#fff7ea; --paper:#fffdf8;
     --sun:#ffc93c; --coral:#ea4a3c; --teal:#1fb5a7; --sky:#6aa8ff; --grape:#7b4fa6; --leaf:#45ad55;
     --muted:#5d6080; --line:rgba(27,47,94,.12);
@@ -135,22 +136,7 @@
   .step p{color:rgba(255,247,234,.72)}
   .day-note{margin-top:2rem;color:rgba(255,247,234,.55);font-size:.9rem}
 
-  /* BUILD AFTERNOON */
-  .builder{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-  .chips{display:flex;flex-wrap:wrap;gap:.7rem}
-  .chip{padding:.8rem 1.15rem;border-radius:999px;border:2px solid var(--ink);background:var(--paper);font:inherit;font-weight:700;cursor:pointer;transition:.2s;display:flex;gap:.5rem;align-items:center}
-  .chip:hover{transform:translateY(-2px)}
-  .chip[aria-pressed="true"]{background:var(--ink);color:var(--cream);box-shadow:4px 4px 0 var(--sun)}
-  .backpack{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:32px;padding:2rem;min-height:360px;box-shadow:10px 10px 0 var(--teal)}
-  .backpack h3{font-size:1.6rem;display:flex;justify-content:space-between;align-items:center}
-  .backpack h3 span{font-family:var(--body);font-size:.85rem;font-weight:700;background:var(--sun);padding:.3rem .7rem;border-radius:999px}
-  .bp-items{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;min-height:120px;align-content:flex-start}
-  .bp-item{padding:.65rem 1rem;border-radius:16px;font-weight:700;color:#fff;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
   @keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
-  .bp-empty{color:var(--muted);font-style:italic}
-  .meter{height:14px;border-radius:999px;background:rgba(27,47,94,.08);overflow:hidden;margin-top:1.6rem}
-  .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun),var(--coral));border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-  .bp-msg{margin-top:.9rem;font-weight:600;color:var(--ink-2);min-height:1.5em}
 
   /* WHY */
   .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
@@ -256,7 +242,6 @@
   .fact .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
   .fact .tags span{background:var(--paper);font-weight:700;font-size:.85rem;padding:.35rem .75rem;border-radius:999px}
   .step .when{font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--sun)}
-  .backpack .btn{margin-top:1rem}
   .founder{background:var(--paper)}
   .founder-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
   .founder h2{font-size:clamp(2.5rem,5vw,4rem);margin:.8rem 0 .4rem}
@@ -272,7 +257,7 @@
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
 
   @media (max-width:980px){
-    .hero-grid,.about-grid,.builder,.faq-grid,.enroll .grid,.founder-grid,.prog-grid,.facts{grid-template-columns:1fr}
+    .hero-grid,.about-grid,.faq-grid,.enroll .grid,.founder-grid,.prog-grid,.facts{grid-template-columns:1fr}
     .founder-grid{gap:2.5rem}
     .portrait{max-width:420px}
     .values{grid-template-columns:1fr 1fr}
@@ -463,37 +448,8 @@
   </div>
 </section>
 
-<!-- ===== BUILDER ===== -->
-<section class="sec" id="builder">
-  <div class="wrap builder">
-    <div>
-      <span class="eyebrow rv">Try it</span>
-      <h2 class="rv" style="font-size:clamp(2.3rem,5vw,4rem);margin-top:.8rem">Pack your child’s backpack.</h2>
-      <p class="rv" style="color:var(--muted);font-size:1.12rem;margin:1rem 0 2rem">Tap what your child needs, then send us the list on WhatsApp.</p>
-      <div class="chips rv" id="chips">
-        <button class="chip" type="button" data-c="#ffb020" aria-pressed="false">📚 Homework help</button>
-        <button class="chip" type="button" data-c="#f08a24" aria-pressed="false">✏️ Reinforcement lessons</button>
-        <button class="chip" type="button" data-c="#3d8bff" aria-pressed="false">🎯 One-to-one tutoring</button>
-        <button class="chip" type="button" data-c="#7b4fa6" aria-pressed="false">🧠 Psychologist</button>
-        <button class="chip" type="button" data-c="#e0548a" aria-pressed="false">💬 Speech therapy</button>
-        <button class="chip" type="button" data-c="#4caf5a" aria-pressed="false">🤸 Psychomotor therapy</button>
-        <button class="chip" type="button" data-c="#ea4a3c" aria-pressed="false">🎨 Arts &amp; crafts</button>
-        <button class="chip" type="button" data-c="#1b2f5e" aria-pressed="false">🎹 Music &amp; piano</button>
-        <button class="chip" type="button" data-c="#1fb5a7" aria-pressed="false">🤖 Robotics &amp; STEM</button>
-      </div>
-    </div>
-    <div class="backpack rv" aria-live="polite">
-      <h3>🎒 Your backpack <span id="bpCount">0 / 9</span></h3>
-      <div class="bp-items" id="bpItems"><p class="bp-empty">Empty for now. Pick what your child needs.</p></div>
-      <div class="meter"><i id="meter"></i></div>
-      <p class="bp-msg" id="bpMsg"></p>
-      <a class="btn btn-primary btn-wa" id="bpSend" href="#" target="_blank" rel="noopener" hidden>Ask about these on WhatsApp →</a>
-    </div>
-  </div>
-</section>
-
 <!-- ===== WHY ===== -->
-<section class="sec" id="why" style="padding-top:0">
+<section class="sec" id="why">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow rv">Why After School Plus</span>
@@ -714,21 +670,6 @@ function tlUpdate(){
   steps.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle("on",b.top+b.height/2<mid)});
 }
 addEventListener("scroll",tlUpdate,{passive:true}); tlUpdate();
-
-/* backpack builder */
-const chips=[...document.querySelectorAll(".chip")], items=document.getElementById("bpItems"), meter=document.getElementById("meter"), msg=document.getElementById("bpMsg"), count=document.getElementById("bpCount");
-const bpSend=document.getElementById("bpSend");
-function renderBP(){
-  const on=chips.filter(c=>c.getAttribute("aria-pressed")==="true");
-  items.innerHTML = on.length ? "" : '<p class="bp-empty">Empty for now. Pick what your child needs.</p>';
-  on.forEach(c=>{const s=document.createElement("span");s.className="bp-item";s.style.background=c.dataset.c;s.textContent=c.textContent;items.appendChild(s)});
-  const p=on.length/chips.length; meter.style.width=(p*100)+"%"; count.textContent=`${on.length} / ${chips.length}`;
-  msg.textContent = on.length ? "All of this is available at After School Plus." : "";
-  bpSend.hidden = !on.length;
-  bpSend.href = waURL("Hi! I'd like to know more about these services at After School Plus:\n"+on.map(c=>"- "+c.textContent.replace(/^\S+\s/,"")).join("\n"));
-  if(on.length===chips.length) confetti();
-}
-chips.forEach(c=>c.addEventListener("click",()=>{c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true");renderBP()}));
 
 /* enrollment form -> WhatsApp message */
 document.getElementById("form").addEventListener("submit",e=>{
