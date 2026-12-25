@@ -202,7 +202,7 @@
   .sent h3{font-size:1.8rem;margin:.6rem 0}
 
   /* CONTACT / FOOTER */
-  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
   .cbox.lnk{text-decoration:none;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s}
   .cbox.lnk:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
   .cbox .sub{color:var(--muted);font-size:.9rem;margin-top:.35rem}
@@ -564,7 +564,7 @@
       <details><summary>How many students are in each group? <span class="pm">+</span></summary><p>Homework assistance groups have up to 5 students, and academic reinforcement groups have up to 8.</p></details>
       <details><summary>Can I book an appointment with a specialist? <span class="pm">+</span></summary><p>Yes. <a class="wa-link" href="#" target="_blank" rel="noopener">Contact us</a> to ask about consultations and specialized support services.</p></details>
       <details><summary>Do you organize extracurricular activities? <span class="pm">+</span></summary><p>Yes. We offer creative and educational activities, including arts and crafts, music, piano, and robotics and STEM.</p></details>
-      <details><summary>What are your opening hours? <span class="pm">+</span></summary><p><span class="todo" data-k="hours">Monday to Friday, from school dismissal until 6:00 PM</span>.</p></details>
+      <details><summary>What are your opening hours? <span class="pm">+</span></summary><p><span data-k="hours">Monday to Friday, 3:00 PM to 7:00 PM, and Saturday, 9:00 AM to 1:00 PM</span>.</p></details>
       <details><summary>How can I register? <span class="pm">+</span></summary><p>Contact us by phone or <a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>, or complete the inquiry form below. Our team will help you identify the most suitable service.</p></details>
       <details><summary>Where are you located? <span class="pm">+</span></summary><p>In Kfarshima, Lebanon. Tap “Get directions” below to open our exact location in Google Maps.</p></details>
     </div>
@@ -614,6 +614,7 @@
     </div>
     <div class="contact-grid">
       <a class="cbox rv lnk" id="mapLink" href="#" target="_blank" rel="noopener"><span class="k">📍 Location</span><span class="v">Kfarshima, Lebanon</span><span class="sub">Get directions in Google Maps →</span></a>
+      <div class="cbox rv"><span class="k">🕒 Opening hours</span><span class="v">Mon to Fri: 3 PM – 7 PM</span><span class="v" style="margin-top:.15rem">Saturday: 9 AM – 1 PM</span></div>
       <a class="cbox rv lnk wa-box" id="waLink" href="#" target="_blank" rel="noopener"><span class="k">💬 WhatsApp</span><span class="v" dir="ltr" data-k="phone">+961 70 953 001</span><span class="sub">Tap to chat with us</span></a>
       <a class="cbox rv lnk" href="https://www.instagram.com/centerafterschoolplus/" target="_blank" rel="noopener"><span class="k">📸 Instagram</span><span class="v">@centerafterschoolplus</span><span class="sub">Follow our latest news</span></a>
     </div>
@@ -658,12 +659,12 @@
    Once every value is real, set SHOW_TODO_HIGHLIGHT to false.
    ================================================================ */
 const CENTER = {
-  hours:    "Monday to Friday, from school dismissal until 6:00 PM",  // still to confirm
+  hours:    "Monday to Friday, 3:00 PM to 7:00 PM, and Saturday, 9:00 AM to 1:00 PM",  // also in the Opening hours card
   phone:    "+961 70 953 001",   // WhatsApp number, as shown on the site
   whatsapp: "96170953001",       // same number, digits only, for WhatsApp links
   lat: 33.820626, lng: 35.527194 // map pin
 };
-const SHOW_TODO_HIGHLIGHT = true;
+const SHOW_TODO_HIGHLIGHT = false;
 
 document.querySelectorAll("[data-k]").forEach(el=>{
   const v = CENTER[el.dataset.k]; if(v) el.textContent = v;
