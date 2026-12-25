@@ -51,9 +51,10 @@
   .burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px;transition:.3s}
 
   /* HERO */
-  .hero{position:relative;min-height:100vh;padding:140px 0 80px;display:flex;align-items:center;overflow:hidden}
+  .hero{position:relative;min-height:100vh;padding:140px 0 80px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
   .hero h1{font-size:clamp(2.6rem,5.2vw,4.7rem);font-weight:800}
+  .hero h1 .nb{white-space:nowrap}
   .hero h1 .plus{display:inline-block;color:var(--coral);transform-origin:center;animation:spin 9s cubic-bezier(.7,0,.3,1) infinite}
   .hero h1 .hl{position:relative;white-space:nowrap}
   .hero h1 .hl svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.38em;overflow:visible}
@@ -216,7 +217,7 @@
   .svc li{display:flex;gap:.6rem}
   .svc li::before{content:"+";color:var(--coral);font-weight:800}
   .svc-cta{margin-top:auto;font-weight:700;padding:.7rem 0;position:relative;z-index:1}
-  .facts{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:1.3rem;margin-bottom:1.3rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:1.3rem;margin-top:clamp(2.5rem,5vw,4rem)}
   .fact{display:flex;align-items:center;gap:1.1rem;background:var(--ink);color:var(--cream);border-radius:var(--r);padding:1.5rem}
   .fact>b{font:800 4.4rem/.9 var(--display);color:var(--sun)}
   .fact.lv{display:block;background:var(--sun);color:var(--ink)}
@@ -295,7 +296,7 @@
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow rv">Kfarshima, Lebanon</span>
-      <h1 class="rv">Everything your child needs after school, in <span class="hl">one place<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 20 C 80 5, 200 5, 295 18"/></svg></span><span class="plus">+</span></h1>
+      <h1 class="rv">Everything your child needs after school, in <span class="nb"><span class="hl">one place<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 20 C 80 5, 200 5, 295 18"/></svg></span><span class="plus">+</span></span></h1>
       <p class="lead rv">A safe, welcoming and stimulating environment where children and teenagers learn, develop their skills, build confidence and discover their potential.</p>
       <div class="ctas rv">
         <a href="#enroll" class="btn btn-primary">Book a trial session <span aria-hidden="true">→</span></a>
@@ -336,6 +337,13 @@
       </div>
     </div>
   </div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="rv fact"><b>5</b><span>students at most in each homework assistance group</span></div>
+      <div class="rv fact"><b>8</b><span>students at most in each academic reinforcement group</span></div>
+      <div class="rv fact lv"><strong>Academic support for all grade levels</strong><div class="tags"><span>Kindergarten</span><span>Primary</span><span>Intermediate</span><span>Secondary</span><span>Terminal GS</span><span>Terminal LS</span><span>Terminal SE</span></div></div>
+    </div>
+  </div>
 </section>
 
 <div class="marquee" aria-hidden="true">
@@ -368,11 +376,6 @@
       <span class="eyebrow rv">Our services</span>
       <h2 class="rv">Supporting every stage of learning.</h2>
       <p class="rv">From early education to terminal classes, we accompany children and teenagers throughout their educational and developmental journey.</p>
-    </div>
-    <div class="facts">
-      <div class="rv fact"><b>5</b><span>students at most in each homework assistance group</span></div>
-      <div class="rv fact"><b>8</b><span>students at most in each academic reinforcement group</span></div>
-      <div class="rv fact lv"><strong>Academic support for all grade levels</strong><div class="tags"><span>Kindergarten</span><span>Primary</span><span>Intermediate</span><span>Secondary</span><span>Terminal GS</span><span>Terminal LS</span><span>Terminal SE</span></div></div>
     </div>
     <div class="prog-grid">
       <article class="prog rv tilt" style="--c:#fff2d1"><div class="emoji">📚</div><h3>Academic support</h3><p>Helping students build confidence, develop independence and achieve their academic goals.</p>
