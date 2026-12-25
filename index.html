@@ -196,8 +196,10 @@
 
   /* OWNER CONTENT */
   [hidden]{display:none!important}
-  /* About is a separate view: body.on-about shows it alone */
-  body:not(.on-about) #about,.on-about main>:not(#about){display:none}
+  /* Sections with class "page" open alone from the menu; the rest is the home page */
+  [data-view="home"] #about,[data-view="home"] #services,[data-view="about"] main>:not(#about),[data-view="services"] main>:not(#services){display:none}
+  body:not([data-view="home"]) footer{margin-top:0}
+  #services{padding-top:150px;border-radius:0}
   #about{min-height:82vh;padding-top:150px;display:flex;align-items:center}
   .about-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
   .nav ul a[aria-current]{background:rgba(27,47,94,.09)}
@@ -257,7 +259,7 @@
   }
 </style>
 </head>
-<body>
+<body data-view="home">
 <canvas id="confetti"></canvas>
 
 <!-- ===== NAV ===== -->
@@ -342,7 +344,7 @@
 </div>
 
 <!-- ===== ABOUT (its own page, opened from the menu) ===== -->
-<section class="sec" id="about">
+<section class="sec page" id="about">
   <div class="wrap about-grid">
     <div>
       <span class="eyebrow rv">About us</span>
@@ -358,8 +360,8 @@
   </div>
 </section>
 
-<!-- ===== SERVICES ===== -->
-<section class="sec programs" id="services">
+<!-- ===== SERVICES (its own page, opened from the menu) ===== -->
+<section class="sec programs page" id="services">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow rv">Our services</span>
@@ -377,6 +379,7 @@
         <ul class="svc"><li>Arts and crafts</li><li>Music and piano</li><li>Robotics and STEM</li></ul>
         <a class="svc-cta" href="#activities">Discover our activities →</a></article>
     </div>
+    <div class="ctas rv about-cta"><a href="#enroll" class="btn btn-primary">Register</a><a href="#top" class="btn btn-ghost">← Back to home</a></div>
   </div>
 </section>
 
@@ -573,20 +576,24 @@ const burger=document.getElementById("burger");
 burger.addEventListener("click",()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
 document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");burger.setAttribute("aria-expanded",false)}));
 
-/* About opens as its own page; every other link shows the home page */
-const aboutLink=document.querySelector('#menu a[href="#about"]'), homeLink=document.querySelector('#menu a[href="#top"]');
+/* About and Services open as their own pages; every other link shows the home page */
+const menuLinks={}; ["top","about","services"].forEach(k=>menuLinks[k]=document.querySelector(`#menu a[href="#${k}"]`));
+const target=hash=>hash.length>1 ? document.getElementById(hash.slice(1)) : null;
 function showView(hash){
-  const about = hash==="#about";
-  document.body.classList.toggle("on-about",about);
-  aboutLink.toggleAttribute("aria-current",about); homeLink.toggleAttribute("aria-current",!about);
-  (about?aboutLink:homeLink).setAttribute("aria-current","page");
+  const el=target(hash), page=el&&el.closest(".page"), view=page?page.id:"home";
+  if(view!==document.body.dataset.view){ /* changing page jumps straight to the target instead of gliding */
+    const root=document.documentElement; root.style.scrollBehavior="auto"; setTimeout(()=>root.style.scrollBehavior="",150);
+  }
+  document.body.dataset.view=view;
+  Object.values(menuLinks).forEach(a=>a.removeAttribute("aria-current"));
+  menuLinks[view==="home"?"top":view].setAttribute("aria-current","page");
   nav.classList.remove("hide");
 }
 /* switch before the browser scrolls, so the target is already visible */
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash) showView(a.hash)});
 addEventListener("hashchange",()=>showView(location.hash));
 showView(location.hash);
-if(location.hash==="#about") scrollTo(0,0);
+if(target(location.hash)) target(location.hash).scrollIntoView({behavior:"instant"});
 
 /* reveal on scroll, staggered */
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
