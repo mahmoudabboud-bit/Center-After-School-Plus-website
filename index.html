@@ -71,6 +71,7 @@
   a.card-float{color:inherit;text-decoration:none;z-index:1;transition:box-shadow .2s,border-color .2s}
   a.card-float:hover,a.card-float:focus-visible{border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
   #academic,#specialized{scroll-margin-top:110px}
+  #enroll{scroll-margin-top:20px}
   .card-float .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem}
   .card-float small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
   .shape{position:absolute;will-change:transform}
@@ -146,7 +147,7 @@
   details p{color:var(--muted);margin-top:.8rem;max-width:40rem}
 
   /* ENROLL */
-  .enroll{background:var(--coral);color:#fff;border-radius:48px;margin:0 2vw;overflow:hidden}
+  .enroll{background:var(--coral);color:#fff;border-radius:48px;margin:clamp(70px,9vw,120px) 2vw 0;overflow:hidden}
   .enroll .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
   .enroll h2{font-size:clamp(2.6rem,6vw,5rem)}
   .enroll p{font-size:1.15rem;opacity:.92;margin-top:1rem;max-width:30rem}
@@ -197,10 +198,10 @@
   /* OWNER CONTENT */
   [hidden]{display:none!important}
   /* Sections with class "page" open alone from the menu; the rest is the home page */
-  [data-view="home"] #about,[data-view="home"] #services,[data-view="home"] #why,[data-view="home"] #founder,[data-view="home"] #faq,[data-view="about"] main>:not(#about),[data-view="services"] main>:not(#services),[data-view="why"] main>:not(#why),[data-view="founder"] main>:not(#founder),[data-view="faq"] main>:not(#faq){display:none}
+  [data-view="home"] #about,[data-view="home"] #services,[data-view="home"] #why,[data-view="home"] #founder,[data-view="home"] #faq,[data-view="home"] #activities,[data-view="about"] main>:not(#about),[data-view="services"] main>:not(#services),[data-view="why"] main>:not(#why),[data-view="founder"] main>:not(#founder),[data-view="faq"] main>:not(#faq),[data-view="activities"] main>:not(#activities){display:none}
   body:not([data-view="home"]) footer{margin-top:0}
   #services{padding-top:150px;border-radius:0}
-  #why,#founder,#faq{padding-top:150px}
+  #why,#founder,#faq,#activities{padding-top:150px}
   #faq{min-height:82vh}
   #about{min-height:82vh;padding-top:150px;display:flex;align-items:center}
   .about-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
@@ -423,8 +424,8 @@
   </div>
 </section>
 
-<!-- ===== ACTIVITIES ===== -->
-<section class="sec" id="activities">
+<!-- ===== ACTIVITIES (its own page, opened from the menu) ===== -->
+<section class="sec page" id="activities">
   <div class="wrap">
     <div class="ig-head">
       <div>
@@ -444,6 +445,7 @@
       <div class="tile tall rob rv" style="background:var(--ink)"><span class="dots"></span><span class="art" aria-hidden="true">🤖</span><span class="cap">Robotics</span></div>
       <div class="tile wide rv" style="background:var(--sky)"><span class="dots"></span><span class="art" aria-hidden="true">🔬</span><span class="cap">STEM activities</span></div>
     </div>
+    <div class="ctas rv about-cta"><a href="#enroll" class="btn btn-primary">Register</a><a href="#services" class="btn btn-ghost">Explore our services</a><a href="#top" class="btn btn-ghost">← Back to home</a></div>
   </div>
 </section>
 
@@ -584,8 +586,8 @@ const burger=document.getElementById("burger");
 burger.addEventListener("click",()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
 document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");burger.setAttribute("aria-expanded",false)}));
 
-/* About, Services, Why, Founder and FAQ open as their own pages; every other link shows the home page */
-const menuLinks={}; ["top","about","services","why","founder","faq"].forEach(k=>menuLinks[k]=document.querySelector(`#menu a[href="#${k}"]`));
+/* Every menu item except Home opens as its own page; every other link shows the home page */
+const menuLinks={}; ["top","about","services","why","founder","faq","activities"].forEach(k=>menuLinks[k]=document.querySelector(`#menu a[href="#${k}"]`));
 const target=hash=>hash.length>1 ? document.getElementById(hash.slice(1)) : null;
 function showView(hash){
   const el=target(hash), page=el&&el.closest(".page"), view=page?page.id:"home";
