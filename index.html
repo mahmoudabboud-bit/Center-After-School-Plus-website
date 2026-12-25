@@ -68,6 +68,9 @@
   .blob{position:absolute;border-radius:40% 60% 55% 45% / 50% 45% 55% 50%;animation:morph 12s ease-in-out infinite alternate}
   @keyframes morph{50%{border-radius:60% 40% 45% 55% / 40% 60% 40% 60%}}
   .card-float{position:absolute;background:var(--paper);border-radius:20px;padding:1rem 1.1rem;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;align-items:center;gap:.8rem;font-weight:700;will-change:transform}
+  a.card-float{color:inherit;text-decoration:none;z-index:1;transition:box-shadow .2s,border-color .2s}
+  a.card-float:hover,a.card-float:focus-visible{border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  #academic{scroll-margin-top:110px}
   .card-float .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem}
   .card-float small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
   .shape{position:absolute;will-change:transform}
@@ -306,11 +309,11 @@
       </div>
     </div>
 
-    <div class="stage rv" id="stage" aria-hidden="true">
-      <div class="blob" style="inset:8% 6% 6% 10%;background:var(--sun)"></div>
-      <div class="blob" style="inset:26% 30% 26% 26%;background:var(--coral);opacity:.9;animation-duration:9s"></div>
+    <div class="stage rv" id="stage">
+      <div aria-hidden="true" class="blob" style="inset:8% 6% 6% 10%;background:var(--sun)"></div>
+      <div aria-hidden="true" class="blob" style="inset:26% 30% 26% 26%;background:var(--coral);opacity:.9;animation-duration:9s"></div>
       <!-- big illustrated kid-ish scene: books + rocket -->
-      <svg class="shape" data-depth="18" style="left:24%;top:16%;width:52%" viewBox="0 0 200 200">
+      <svg aria-hidden="true" class="shape" data-depth="18" style="left:24%;top:16%;width:52%" viewBox="0 0 200 200">
         <rect x="30" y="120" width="140" height="22" rx="6" fill="#1b2f5e"/>
         <rect x="40" y="98" width="120" height="22" rx="6" fill="#1fb5a7"/>
         <rect x="52" y="76" width="100" height="22" rx="6" fill="#7b4fa6"/>
@@ -321,19 +324,19 @@
         <path d="M82 60 L70 74 L84 72Z M118 60 L130 74 L116 72Z" fill="#ea4a3c" stroke="#1b2f5e" stroke-width="4" stroke-linejoin="round"/>
         <path d="M92 72 Q100 92 108 72" fill="#ffc93c" stroke="#1b2f5e" stroke-width="4"/>
       </svg>
-      <svg class="shape float" data-depth="40" style="left:4%;top:8%;width:15%" viewBox="0 0 50 50"><path d="M25 2 L31 19 L48 19 L34 30 L39 47 L25 37 L11 47 L16 30 L2 19 L19 19Z" fill="#fff" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"/></svg>
-      <svg class="shape float" data-depth="-30" style="right:4%;top:40%;width:13%;animation-delay:-2s" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="#6aa8ff" stroke="#1b2f5e" stroke-width="3"/><path d="M4 25 H46 M25 4 C 12 16, 12 34, 25 46 M25 4 C 38 16, 38 34, 25 46" stroke="#1b2f5e" stroke-width="3" fill="none"/></svg>
-      <svg class="shape float" data-depth="25" style="left:8%;bottom:14%;width:12%;animation-delay:-4s" viewBox="0 0 50 50"><path d="M8 42 L25 6 L42 42Z" fill="#45ad55" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"/></svg>
+      <svg aria-hidden="true" class="shape float" data-depth="40" style="left:4%;top:8%;width:15%" viewBox="0 0 50 50"><path d="M25 2 L31 19 L48 19 L34 30 L39 47 L25 37 L11 47 L16 30 L2 19 L19 19Z" fill="#fff" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"/></svg>
+      <svg aria-hidden="true" class="shape float" data-depth="-30" style="right:4%;top:40%;width:13%;animation-delay:-2s" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="#6aa8ff" stroke="#1b2f5e" stroke-width="3"/><path d="M4 25 H46 M25 4 C 12 16, 12 34, 25 46 M25 4 C 38 16, 38 34, 25 46" stroke="#1b2f5e" stroke-width="3" fill="none"/></svg>
+      <svg aria-hidden="true" class="shape float" data-depth="25" style="left:8%;bottom:14%;width:12%;animation-delay:-4s" viewBox="0 0 50 50"><path d="M8 42 L25 6 L42 42Z" fill="#45ad55" stroke="#1b2f5e" stroke-width="3" stroke-linejoin="round"/></svg>
 
-      <div class="card-float" data-depth="-22" style="left:-2%;top:56%">
-        <span class="ic" style="background:#e6f8f5">✏️</span>
+      <a href="#academic" class="card-float" data-depth="-22" style="left:-2%;top:56%">
+        <span class="ic" style="background:#e6f8f5" aria-hidden="true">✏️</span>
         <span>Homework help<small>up to 5 per group</small></span>
-      </div>
-      <div class="card-float" data-depth="30" style="right:-2%;top:8%">
+      </a>
+      <div aria-hidden="true" class="card-float" data-depth="30" style="right:-2%;top:8%">
         <span class="ic" style="background:#fff2d1">🎨</span>
         <span>Arts &amp; crafts<small>explore · create</small></span>
       </div>
-      <div class="card-float" data-depth="-14" style="right:6%;bottom:2%">
+      <div aria-hidden="true" class="card-float" data-depth="-14" style="right:6%;bottom:2%">
         <span class="ic" style="background:#efeaff">💬</span>
         <span>Specialized support<small>speech · psychomotor · psychology</small></span>
       </div>
@@ -378,7 +381,7 @@
       <p class="rv">From early education to terminal classes, we accompany children and teenagers throughout their educational and developmental journey.</p>
     </div>
     <div class="prog-grid">
-      <article class="prog rv tilt" style="--c:#fff2d1"><div class="emoji">📚</div><h3>Academic support</h3><p>Helping students build confidence, develop independence and achieve their academic goals.</p>
+      <article class="prog rv tilt" id="academic" style="--c:#fff2d1"><div class="emoji">📚</div><h3>Academic support</h3><p>Helping students build confidence, develop independence and achieve their academic goals.</p>
         <ul class="svc"><li>Agenda and homework assistance</li><li>Academic reinforcement lessons</li><li>One-to-one tutoring</li><li>Subject-specific support</li></ul>
         <a class="svc-cta" data-wa="Hi! I'd like to book a trial session for academic support at After School Plus." href="#enroll" target="_blank" rel="noopener">Book a trial session →</a></article>
       <article class="prog rv tilt" style="--c:#efeaff"><div class="emoji">🧠</div><h3>Child development &amp; specialized support</h3><p>Individual support for communication, emotional, behavioral, motor or learning skills, adapted to each child after appropriate assessment.</p>
