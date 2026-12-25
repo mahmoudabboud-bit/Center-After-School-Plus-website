@@ -268,6 +268,7 @@
       <span>After School Plus<small>Kfarshima, Lebanon</small></span>
     </a>
     <ul id="menu">
+      <li><a href="#top">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#activities">Activities</a></li>
@@ -573,11 +574,12 @@ burger.addEventListener("click",()=>{const o=nav.classList.toggle("open");burger
 document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");burger.setAttribute("aria-expanded",false)}));
 
 /* About opens as its own page; every other link shows the home page */
-const aboutLink=document.querySelector('#menu a[href="#about"]');
+const aboutLink=document.querySelector('#menu a[href="#about"]'), homeLink=document.querySelector('#menu a[href="#top"]');
 function showView(hash){
   const about = hash==="#about";
   document.body.classList.toggle("on-about",about);
-  if(about) aboutLink.setAttribute("aria-current","page"); else aboutLink.removeAttribute("aria-current");
+  aboutLink.toggleAttribute("aria-current",about); homeLink.toggleAttribute("aria-current",!about);
+  (about?aboutLink:homeLink).setAttribute("aria-current","page");
   nav.classList.remove("hide");
 }
 /* switch before the browser scrolls, so the target is already visible */
